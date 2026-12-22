@@ -1,0 +1,10 @@
+{
+  "name": "skillator",
+  "description": "Router for this collection. Picks the skill for a task and says how to run it under pstack's poteto-mode.",
+  "author": {
+    "name": "KenatSF"
+  },
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT",
+  "skills": "./skills/"
+}

@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/nutlope/hallmark",
+  "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+  "license": "MIT",
+  "omitted": [
+    "scripts/install.mjs, tests and fixtures: installer and upstream test material."
+  ]
+}

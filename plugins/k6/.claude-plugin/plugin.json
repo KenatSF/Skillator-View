@@ -1,0 +1,9 @@
+{
+  "name": "k6",
+  "description": "Load test an HTTP service with Grafana k6 and report numbers that hold up.",
+  "author": {
+    "name": "KenatSF"
+  },
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT"
+}

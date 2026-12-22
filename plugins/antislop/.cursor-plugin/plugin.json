@@ -1,0 +1,11 @@
+{
+  "name": "antislop",
+  "description": "Filter that removes generic AI look and copy from interfaces, with accessibility, mobile layout and 1:1 reference reproduction.",
+  "author": {
+    "name": "Miqdad Badjuber"
+  },
+  "homepage": "https://github.com/miqdadbadjuber/anti-slop",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT",
+  "skills": "./skills/"
+}

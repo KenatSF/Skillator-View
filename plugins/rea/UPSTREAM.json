@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/morluto/rea",
+  "commit": "6ddf47fbb53cb9981363c69495dba2d2c8ef478a",
+  "license": "MIT",
+  "omitted": [
+    "MCP server registration: run npx rea-agents setup if you want it. The JavaScript and Electron path works without it.",
+    "The other six skills in .agents/skills: they are for developing REA itself.",
+    "The skill text is the build that pins the rea-agents version, not @latest."
+  ]
+}

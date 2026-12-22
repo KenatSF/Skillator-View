@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/VoltAgent/awesome-design-md",
+  "commit": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+  "license": "MIT",
+  "omitted": [
+    "SKILL.md is ours. Upstream ships only the DESIGN.md files."
+  ]
+}

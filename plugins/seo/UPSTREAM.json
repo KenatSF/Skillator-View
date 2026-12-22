@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/AgriciDaniel/claude-seo",
+  "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+  "license": "MIT",
+  "omitted": [
+    "The plugin is called seo here. Claude Code reserves plugin names that start with claude-.",
+    "seo-bing, seo-dataforseo, seo-image-gen, seo-posthog, seo-shopify: each needs its own account, key or MCP server.",
+    "hooks: they start Node and Python on every Read, Write, Edit, Grep and Glob. They cap DataForSEO spend, keep PostHog read-only, and stop the agent from opening ~/.config/claude-seo. The first two services are not included here. Do not ask the agent to open that folder.",
+    "skills/seo-flow prompts are CC BY 4.0, by AgriciDaniel/flow. Each file keeps its attribution line."
+  ]
+}
