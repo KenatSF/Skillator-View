@@ -1,0 +1,11 @@
+{
+  "name": "design-md",
+  "description": "134 DESIGN.md files that describe the visual language of known sites, with a skill that picks and applies one.",
+  "author": {
+    "name": "VoltAgent"
+  },
+  "homepage": "https://github.com/VoltAgent/awesome-design-md",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT",
+  "skills": "./skills/"
+}

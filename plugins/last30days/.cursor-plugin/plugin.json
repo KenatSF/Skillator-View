@@ -1,0 +1,11 @@
+{
+  "name": "last30days",
+  "description": "Research what people said about a topic in the last 30 days on Reddit, Hacker News, GitHub, X, YouTube and more.",
+  "author": {
+    "name": "Matt Van Horn"
+  },
+  "homepage": "https://github.com/mvanhorn/last30days-skill",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT",
+  "skills": "./skills/"
+}

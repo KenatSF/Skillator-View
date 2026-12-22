@@ -1,0 +1,11 @@
+{
+  "name": "ui-ux-pro-max",
+  "description": "Local searchable design data: styles, palettes, font pairings, UX rules, charts and guidance for 23 stacks.",
+  "author": {
+    "name": "nextlevelbuilder"
+  },
+  "homepage": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT",
+  "skills": "./skills/"
+}

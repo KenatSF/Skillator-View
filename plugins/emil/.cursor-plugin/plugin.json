@@ -1,0 +1,11 @@
+{
+  "name": "emil",
+  "description": "Motion, gestures and interface polish by Emil Kowalski. 23 skills to build, review, fix or remove web, React Native and Swift UI motion.",
+  "author": {
+    "name": "Emil Kowalski"
+  },
+  "homepage": "https://github.com/emilkowalski/skills",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT",
+  "skills": "./skills/"
+}

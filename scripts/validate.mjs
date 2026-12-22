@@ -1,0 +1,70 @@
+#!/usr/bin/env node
+// Checks what pstack's "Authoring a skill" playbook asks for: frontmatter, links and cross-skill references.
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const json = (path) => JSON.parse(readFileSync(join(ROOT, path), "utf8"));
+const errors = [];
+const skills = new Map();
+
+const plugins = readdirSync(join(ROOT, "plugins")).sort();
+for (const plugin of plugins) {
+  const dir = join(ROOT, "plugins", plugin);
+  for (const tool of [".claude-plugin", ".cursor-plugin"]) {
+    const manifest = join("plugins", plugin, tool, "plugin.json");
+    if (!existsSync(join(ROOT, manifest))) errors.push(`${manifest} is missing`);
+    else if (json(manifest).name !== plugin) errors.push(`${manifest}: name is not ${plugin}`);
+  }
+  if (!existsSync(join(dir, "LICENSE"))) errors.push(`plugins/${plugin}/LICENSE is missing`);
+
+  for (const skill of readdirSync(join(dir, "skills"))) {
+    const folder = join(dir, "skills", skill);
+    const path = join(folder, "SKILL.md");
+    const where = relative(ROOT, path);
+    if (!existsSync(path)) {
+      errors.push(`${where} is missing`);
+      continue;
+    }
+    const text = readFileSync(path, "utf8");
+    const front = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
+    const name = front.match(/^name:\s*(\S+)/m)?.[1];
+    if (name !== skill) errors.push(`${where}: name "${name}" is not the folder name`);
+    if (!/^description:\s*\S/m.test(front)) errors.push(`${where}: no description`);
+    skills.set(`${plugin}:${skill}`, /^disable-model-invocation:\s*true/m.test(front));
+
+    const body = text.replace(/```[\s\S]*?```/g, "");
+    for (const [, target] of body.matchAll(/\]\(([^)\s#]+)(?:#[^)]*)?\)/g)) {
+      if (/^[a-z]+:/i.test(target) || !/\.\w+$/.test(target)) continue;
+      if (!existsSync(join(folder, target))) errors.push(`${where}: broken link ${target}`);
+    }
+  }
+}
+
+for (const file of [".claude-plugin/marketplace.json", ".cursor-plugin/marketplace.json"]) {
+  const listed = json(file).plugins.map((p) => p.name).sort();
+  if (listed.join() !== plugins.join()) errors.push(`${file} does not list the same plugins as plugins/`);
+}
+
+const router = "plugins/skillator/skills/skillator/SKILL.md";
+const text = readFileSync(join(ROOT, router), "utf8");
+const pluginNames = plugins.join("|");
+for (const [, id] of text.matchAll(new RegExp("`((?:" + pluginNames + "):[a-z0-9-]+)`", "g")))
+  if (!skills.has(id)) errors.push(`${router}: ${id} does not exist`);
+const reserved = text.split("\n").find((line) => line.includes("reserved for the user")) ?? "";
+for (const [id, userOnly] of skills) {
+  if (!userOnly) continue;
+  if (text.includes(`\`${id}\``)) errors.push(`${router}: routes to ${id}, which only the user can start`);
+  if (!reserved.includes(`\`/${id}\``)) errors.push(`${router}: does not list /${id} as reserved for the user`);
+}
+
+const guide = join(ROOT, "docs/GUIA.md");
+if (existsSync(guide)) {
+  const guideText = readFileSync(guide, "utf8");
+  for (const id of skills.keys()) if (!guideText.includes(`\`${id}\``)) errors.push(`docs/GUIA.md does not cover ${id}`);
+}
+
+for (const e of errors) console.error(`ERROR: ${e}`);
+console.log(`${plugins.length} plugins, ${skills.size} skills, ${errors.length} errors`);
+process.exit(errors.length ? 1 : 0);

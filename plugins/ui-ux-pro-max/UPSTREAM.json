@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+  "commit": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+  "license": "MIT",
+  "omitted": [
+    "banner-design, brand, design, design-system, slides, ui-styling: generic claudekit skills that overlap the ones here. Parts of design need paid image APIs."
+  ]
+}

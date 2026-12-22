@@ -1,0 +1,69 @@
+{
+  "name": "skillator-view",
+  "owner": {
+    "name": "KenatSF"
+  },
+  "description": "Agent skills extracted from public repositories, ready to run beside pstack",
+  "plugins": [
+    {
+      "name": "skillator",
+      "source": "./plugins/skillator",
+      "description": "Router for this collection. Picks the skill for a task and says how to run it under pstack's poteto-mode."
+    },
+    {
+      "name": "k6",
+      "source": "./plugins/k6",
+      "description": "Load test an HTTP service with Grafana k6 and report numbers that hold up."
+    },
+    {
+      "name": "emil",
+      "source": "./plugins/emil",
+      "description": "Motion, gestures and interface polish by Emil Kowalski. 23 skills to build, review, fix or remove web, React Native and Swift UI motion."
+    },
+    {
+      "name": "antislop",
+      "source": "./plugins/antislop",
+      "description": "Filter that removes generic AI look and copy from interfaces, with accessibility, mobile layout and 1:1 reference reproduction."
+    },
+    {
+      "name": "impeccable",
+      "source": "./plugins/impeccable",
+      "description": "Design, critique, audit and polish a frontend with 24 commands. Strongest on interfaces that already exist."
+    },
+    {
+      "name": "hallmark",
+      "source": "./plugins/hallmark",
+      "description": "Build a new page from one of fifty themes, then lint the rendered result. For new pages, not for editing an existing design."
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "./plugins/ui-ux-pro-max",
+      "description": "Local searchable design data: styles, palettes, font pairings, UX rules, charts and guidance for 23 stacks."
+    },
+    {
+      "name": "taste-copywriting",
+      "source": "./plugins/taste-copywriting",
+      "description": "Write interface and landing page copy in plain language."
+    },
+    {
+      "name": "seo",
+      "source": "./plugins/seo",
+      "description": "SEO audits: technical, content, schema, Core Web Vitals, local, international and AI search. Needs a one-time setup."
+    },
+    {
+      "name": "last30days",
+      "source": "./plugins/last30days",
+      "description": "Research what people said about a topic in the last 30 days on Reddit, Hacker News, GitHub, X, YouTube and more."
+    },
+    {
+      "name": "rea",
+      "source": "./plugins/rea",
+      "description": "Reverse engineer shipped apps, packages and binaries from evidence. Uses the rea-agents npm package."
+    },
+    {
+      "name": "design-md",
+      "source": "./plugins/design-md",
+      "description": "134 DESIGN.md files that describe the visual language of known sites, with a skill that picks and applies one."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "seo",
+  "description": "SEO audits: technical, content, schema, Core Web Vitals, local, international and AI search. Needs a one-time setup.",
+  "author": {
+    "name": "AgriciDaniel"
+  },
+  "homepage": "https://github.com/AgriciDaniel/claude-seo",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT"
+}

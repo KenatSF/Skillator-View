@@ -1,0 +1,10 @@
+{
+  "name": "hallmark",
+  "description": "Build a new page from one of fifty themes, then lint the rendered result. For new pages, not for editing an existing design.",
+  "author": {
+    "name": "Nutlope"
+  },
+  "homepage": "https://github.com/nutlope/hallmark",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT"
+}

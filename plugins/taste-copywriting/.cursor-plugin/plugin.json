@@ -1,0 +1,11 @@
+{
+  "name": "taste-copywriting",
+  "description": "Write interface and landing page copy in plain language.",
+  "author": {
+    "name": "Leonxlnx"
+  },
+  "homepage": "https://github.com/Leonxlnx/taste-skill",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT",
+  "skills": "./skills/"
+}

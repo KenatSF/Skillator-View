@@ -1,0 +1,10 @@
+{
+  "name": "rea",
+  "description": "Reverse engineer shipped apps, packages and binaries from evidence. Uses the rea-agents npm package.",
+  "author": {
+    "name": "morluto"
+  },
+  "homepage": "https://github.com/morluto/rea",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT"
+}

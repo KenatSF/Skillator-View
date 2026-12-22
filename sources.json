@@ -1,0 +1,177 @@
+{
+  "$comment": "One entry per plugin copied from upstream. scripts/sync.mjs reads this file and owns every path listed in copy[].to.",
+  "plugins": [
+    {
+      "name": "emil",
+      "repo": "emilkowalski/skills",
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "license": "MIT",
+      "author": "Emil Kowalski",
+      "description": "Motion, gestures and interface polish by Emil Kowalski. 23 skills to build, review, fix or remove web, React Native and Swift UI motion.",
+      "copy": [
+        { "from": "skills", "to": "skills" },
+        { "from": "LICENSE", "to": "LICENSE" }
+      ]
+    },
+    {
+      "name": "antislop",
+      "repo": "miqdadbadjuber/anti-slop",
+      "commit": "39f240b9d6fbc435ea77ab640dfd1b1df9dc54af",
+      "license": "MIT",
+      "author": "Miqdad Badjuber",
+      "description": "Filter that removes generic AI look and copy from interfaces, with accessibility, mobile layout and 1:1 reference reproduction.",
+      "copy": [
+        { "from": "skills", "to": "skills", "exclude": ["antislop-code"] },
+        { "from": "LICENSE", "to": "LICENSE" }
+      ],
+      "omitted": [
+        "skills/antislop-code: pstack's no-comments does the same job and poteto-mode already runs it.",
+        "contrast MCP server: antislop-human/contrast-check.py gives the same result without a server in every session."
+      ]
+    },
+    {
+      "name": "impeccable",
+      "repo": "pbakaus/impeccable",
+      "commit": "c65dbb6b6fa75df118629698b53190564d2e7843",
+      "license": "Apache-2.0",
+      "author": "Paul Bakaus",
+      "description": "Design, critique, audit and polish a frontend with 24 commands. Strongest on interfaces that already exist.",
+      "copy": [
+        { "from": "cursor-plugin/skills/impeccable", "to": "skills/impeccable" },
+        { "from": "plugin/agents", "to": "agents" },
+        { "from": "cursor-plugin/agents", "to": "cursor/agents" },
+        { "from": "LICENSE", "to": "LICENSE" },
+        { "from": "NOTICE.md", "to": "NOTICE.md" }
+      ],
+      "cursorAgents": "./cursor/agents/",
+      "omitted": [
+        "hooks: they run a downloaded binary at session start, after every edit and at every stop.",
+        "The skill text is upstream's Cursor build for both tools. It names its folder as <skill-base-dir>, which still works when a pstack subagent opens SKILL.md by path."
+      ]
+    },
+    {
+      "name": "hallmark",
+      "repo": "nutlope/hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "license": "MIT",
+      "author": "Nutlope",
+      "description": "Build a new page from one of fifty themes, then lint the rendered result. For new pages, not for editing an existing design.",
+      "copy": [
+        { "from": "skills/hallmark", "to": "skills/hallmark", "exclude": ["scripts/fixtures", "scripts/install.mjs", "*.test.mjs", "agents"] },
+        { "from": "LICENSE", "to": "LICENSE" }
+      ],
+      "omitted": ["scripts/install.mjs, tests and fixtures: installer and upstream test material."]
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+      "license": "MIT",
+      "author": "nextlevelbuilder",
+      "description": "Local searchable design data: styles, palettes, font pairings, UX rules, charts and guidance for 23 stacks.",
+      "copy": [
+        { "from": ".claude/skills/ui-ux-pro-max", "to": "skills/ui-ux-pro-max", "exclude": ["scripts/tests"] },
+        { "from": "LICENSE", "to": "LICENSE" }
+      ],
+      "omitted": [
+        "banner-design, brand, design, design-system, slides, ui-styling: generic claudekit skills that overlap the ones here. Parts of design need paid image APIs."
+      ]
+    },
+    {
+      "name": "taste-copywriting",
+      "repo": "Leonxlnx/taste-skill",
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "license": "MIT",
+      "author": "Leonxlnx",
+      "description": "Write interface and landing page copy in plain language.",
+      "copy": [
+        { "from": "skills/taste-copywriting", "to": "skills/taste-copywriting" },
+        { "from": "LICENSE", "to": "LICENSE" }
+      ],
+      "omitted": [
+        "skills/taste-skill: 114 MB, installs a Stop hook that can hold a turn for 10 minutes, and does the same job as hallmark and impeccable."
+      ]
+    },
+    {
+      "name": "seo",
+      "repo": "AgriciDaniel/claude-seo",
+      "commit": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+      "license": "MIT",
+      "author": "AgriciDaniel",
+      "description": "SEO audits: technical, content, schema, Core Web Vitals, local, international and AI search. Needs a one-time setup.",
+      "copy": [
+        { "from": "skills", "to": "skills", "exclude": ["seo-bing", "seo-dataforseo", "seo-image-gen", "seo-posthog", "seo-shopify"] },
+        { "from": "agents", "to": "agents", "exclude": ["seo-dataforseo.md", "seo-image-gen.md", "seo-posthog.md"] },
+        { "from": "scripts", "to": "scripts" },
+        { "from": "data", "to": "data" },
+        { "from": "schema", "to": "schema" },
+        { "from": "assets/framework.svg", "to": "assets/framework.svg" },
+        { "from": "requirements.txt", "to": "requirements.txt" },
+        { "from": "pyproject.toml", "to": "pyproject.toml" },
+        { "from": "LICENSE", "to": "LICENSE" }
+      ],
+      "omitted": [
+        "The plugin is called seo here. Claude Code reserves plugin names that start with claude-.",
+        "seo-bing, seo-dataforseo, seo-image-gen, seo-posthog, seo-shopify: each needs its own account, key or MCP server.",
+        "hooks: they start Node and Python on every Read, Write, Edit, Grep and Glob. They cap DataForSEO spend, keep PostHog read-only, and stop the agent from opening ~/.config/claude-seo. The first two services are not included here. Do not ask the agent to open that folder.",
+        "skills/seo-flow prompts are CC BY 4.0, by AgriciDaniel/flow. Each file keeps its attribution line."
+      ]
+    },
+    {
+      "name": "last30days",
+      "repo": "mvanhorn/last30days-skill",
+      "commit": "d95277f2d684b4004383158cd71772e82dfd5cdb",
+      "license": "MIT",
+      "author": "Matt Van Horn",
+      "description": "Research what people said about a topic in the last 30 days on Reddit, Hacker News, GitHub, X, YouTube and more.",
+      "copy": [
+        { "from": "skills/last30days", "to": "skills/last30days", "exclude": ["assets", "agents", "scripts/build-skill.sh", "scripts/test-v1-vs-v2.sh", "scripts/test_device_auth.py"] },
+        { "from": "LICENSE", "to": "LICENSE" }
+      ],
+      "omitted": [
+        "assets: 14 MB of demo images and audio that no instruction or script reads.",
+        "Stop hook: it reads the transcript after every turn to archive briefs."
+      ]
+    },
+    {
+      "name": "rea",
+      "repo": "morluto/rea",
+      "commit": "6ddf47fbb53cb9981363c69495dba2d2c8ef478a",
+      "license": "MIT",
+      "author": "morluto",
+      "description": "Reverse engineer shipped apps, packages and binaries from evidence. Uses the rea-agents npm package.",
+      "copy": [
+        { "from": ".cursor-plugin/skills", "to": "skills" },
+        { "from": "LICENSE", "to": "LICENSE" }
+      ],
+      "omitted": [
+        "MCP server registration: run npx rea-agents setup if you want it. The JavaScript and Electron path works without it.",
+        "The other six skills in .agents/skills: they are for developing REA itself.",
+        "The skill text is the build that pins the rea-agents version, not @latest."
+      ]
+    },
+    {
+      "name": "design-md",
+      "repo": "VoltAgent/awesome-design-md",
+      "commit": "990a5dcc995de6690a4af28ad65c2cad0b2eb475",
+      "license": "MIT",
+      "author": "VoltAgent",
+      "description": "134 DESIGN.md files that describe the visual language of known sites, with a skill that picks and applies one.",
+      "copy": [{ "from": "LICENSE", "to": "LICENSE" }],
+      "designMd": { "from": "design-md", "readme": "README.md", "to": "skills/design-md/library" },
+      "omitted": ["SKILL.md is ours. Upstream ships only the DESIGN.md files."]
+    }
+  ],
+  "own": [
+    {
+      "name": "skillator",
+      "license": "MIT",
+      "description": "Router for this collection. Picks the skill for a task and says how to run it under pstack's poteto-mode."
+    },
+    {
+      "name": "k6",
+      "license": "MIT",
+      "description": "Load test an HTTP service with Grafana k6 and report numbers that hold up."
+    }
+  ]
+}

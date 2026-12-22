@@ -1,0 +1,12 @@
+{
+  "name": "impeccable",
+  "description": "Design, critique, audit and polish a frontend with 24 commands. Strongest on interfaces that already exist.",
+  "author": {
+    "name": "Paul Bakaus"
+  },
+  "homepage": "https://github.com/pbakaus/impeccable",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "agents": "./cursor/agents/"
+}

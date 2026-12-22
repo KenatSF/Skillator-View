@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/pbakaus/impeccable",
+  "commit": "c65dbb6b6fa75df118629698b53190564d2e7843",
+  "license": "Apache-2.0",
+  "omitted": [
+    "hooks: they run a downloaded binary at session start, after every edit and at every stop.",
+    "The skill text is upstream's Cursor build for both tools. It names its folder as <skill-base-dir>, which still works when a pstack subagent opens SKILL.md by path."
+  ]
+}

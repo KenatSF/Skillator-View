@@ -1,0 +1,136 @@
+# Index
+
+- [1win](1win.md): 1win. Crypto casino and sportsbook. Near-black canvas, vivid green action color, dense game-tile rails
+- [airbnb](airbnb.md): Airbnb. Travel marketplace. Warm coral accent, photography-driven, rounded UI
+- [airtable](airtable.md): Airtable. Spreadsheet-database hybrid. Colorful, friendly, structured data aesthetic
+- [algolia](algolia.md): Algolia. Search and discovery API. Midnight-navy bands, tightly tracked Sora headlines, electric-blue gradient CTAs
+- [aljazeera](aljazeera.md): Al Jazeera. Global news network. Flat white paper, dense Roboto headlines, orange signature and live red
+- [anthropic](anthropic.md): Anthropic. AI safety lab. Warm ivory paper, sans lead-ins running into serif sentences, oat-toned pills
+- [apple](apple.md): Apple. Consumer electronics. Premium white space, SF Pro, cinematic imagery
+- [arc](arc.md): Arc. Web browser. Single-page farewell letter, handwritten signature band, soft Exposure serif
+- [basecamp](basecamp.md): Basecamp. Project management. Document-like pages on rotating pastel canvases, yellow marker highlights
+- [binance](binance.md): Binance. Crypto exchange. Bold Binance Yellow on monochrome, trading-floor urgency
+- [bitbucket](bitbucket.md): Bitbucket. Git code hosting. One saturated Atlassian blue, Charlie Display headlines, pill CTAs, angled color bands
+- [bmw](bmw.md): BMW. Luxury automotive. Dark premium surfaces, precise German engineering aesthetic
+- [bmw-m](bmw-m.md): BMW M. Performance automotive. Motorsport-inspired contrast, M color accents, precision-driven layout
+- [bugatti](bugatti.md): Bugatti. Luxury hypercar. Cinema-black canvas, monochrome austerity, monumental display type
+- [cal](cal.md): Cal.com. Open-source scheduling. Clean neutral UI, developer-oriented simplicity
+- [character](character.md): Character.AI. AI companion chat. Quiet zinc-grey shell, single near-black pill CTA, floating sign-up card
+- [chase](chase.md): Chase. Consumer banking. Saturated Chase Blue, separate account-opening green, Open Sans throughout
+- [circleci](circleci.md): CircleCI. CI/CD platform. Cool-grey bands with deep navy panels, light Inter headlines
+- [claude](claude.md): Claude. Anthropic's AI assistant. Warm terracotta accent, clean editorial layout
+- [clay](clay.md): Clay. Creative agency. Organic shapes, soft gradients, art-directed layout
+- [clickhouse](clickhouse.md): ClickHouse. Fast analytics database. Yellow-accented, technical documentation style
+- [cohere](cohere.md): Cohere. Enterprise AI platform. Vibrant gradients, data-rich dashboard aesthetic
+- [coinbase](coinbase.md): Coinbase. Crypto exchange. Clean blue identity, trust-focused, institutional feel
+- [composio](composio.md): Composio. Tool integration platform. Modern dark with colorful integration icons
+- [cursor](cursor.md): Cursor. AI-first code editor. Sleek dark interface, gradient accents
+- [databricks](databricks.md): Databricks. Data and AI platform. White and warm-stone bands, deep navy-teal sections, DM Sans and DM Mono
+- [deepseek](deepseek.md): DeepSeek. Open-weight LLM lab. Glass prompt box in a pale blue sky, thin Montserrat headlines
+- [dell-1996](dell-1996.md): Dell (1996). Catalog-era enterprise web. Literal black page frame, flat color-block "ribbon cards", chunky Helvetica-Black titles over Times Roman body, and hand-cut GIF stickers (NEW! bursts, award seals, beveled product photos).
+- [deloitte](deloitte.md): Deloitte. Global consultancy. Charcoal navigation, photographic hero scrims, decisive teal accent
+- [dji](dji.md): DJI. Drone and camera maker. Studio product tiles, engineering-blue pills, tight Open Sans
+- [docker](docker.md): Docker. Container platform. Warm off-white with near-black and electric-blue bands, GT Planar type
+- [dribbble](dribbble.md): Dribbble. Designer showcase and hiring. Gallery-first white pages, Mona Sans, near-black pills, pink accents
+- [elevenlabs](elevenlabs.md): ElevenLabs. AI voice platform. Dark cinematic UI, audio-waveform aesthetics
+- [expo](expo.md): Expo. React Native platform. Dark theme, tight letter-spacing, code-centric
+- [ferrari](ferrari.md): Ferrari. Luxury automotive. Chiaroscuro black-white editorial, Ferrari Red with extreme sparseness
+- [figma](figma.md): Figma. Collaborative design tool. Vibrant multi-color, playful yet professional
+- [framer](framer.md): Framer. Website builder. Bold black and blue, motion-first, design-forward
+- [gamma](gamma.md): Gamma. AI presentations. Starry navy night to bright sky gradients, rounded ES Build display type
+- [gemini](gemini.md): Gemini. Google's AI assistant. Warm off-white chat shell, floating prompt pill, soft sky-blue glow
+- [ghost](ghost.md): Ghost. Open-source publishing. Bold Inter, white, slate and navy bands, small black 6px buttons
+- [gitbook](gitbook.md): GitBook. Documentation platform. Paper-white pages, warm near-black pills, hot-orange headline highlight
+- [github](github.md): GitHub. Code hosting platform. Graph-paper grid framing, light and pure-black themes, Mona Sans headlines
+- [gitlab](gitlab.md): GitLab. DevSecOps platform. Square-cornered graphite and paper-white bands, GitLab Sans, gradient accents
+- [hashicorp](hashicorp.md): HashiCorp. Infrastructure automation. Enterprise-clean, black and white
+- [hp](hp.md): HP. PC and printer maker. Pure white canvas, HP Electric Blue signal CTA, geometric Forma DJR Micro, blue chevron decorations
+- [huggingface](huggingface.md): Hugging Face. AI model hub. Developer-dense white hub, black pill buttons, IBM Plex Mono repo names
+- [ibm](ibm.md): IBM. Enterprise technology. Carbon design system, structured blue palette
+- [intercom](intercom.md): Intercom. Customer messaging. Friendly blue palette, conversational UI patterns
+- [jenkins](jenkins.md): Jenkins. Open-source automation server. Document-first white pages, charcoal top bar, cerulean footer
+- [jobright](jobright.md): Jobright. AI job-hunting platform. Spring-mint green, black pill buttons, condensed Titillium headlines
+- [kraken](kraken.md): Kraken. Crypto trading platform. Purple-accented dark UI, data-dense dashboards
+- [lamborghini](lamborghini.md): Lamborghini. Luxury automotive. True black cathedral, gold accent, LamboType custom Neo-Grotesk
+- [langchain](langchain.md): LangChain. Agent engineering platform. Near-black canvas lit in ice blue, ultra-light headlines, monospaced UI voice
+- [linear.app](linear.app.md): Linear. Project management for engineers. Ultra-minimal, precise, purple accent
+- [loom](loom.md): Loom. Async video messaging. Crisp white paper, confident cobalt blue, pillowy rounded surfaces
+- [lovable](lovable.md): Lovable. AI full-stack builder. Playful gradients, friendly dev aesthetic
+- [mastercard](mastercard.md): Mastercard. Global payments network. Warm cream canvas, orbital pill shapes, editorial warmth
+- [mckinsey](mckinsey.md): McKinsey. Management consulting. Light oversized headlines, full-bleed photography, zero-radius corners
+- [mercury](mercury.md): Mercury. Startup banking platform. Ink-violet night world, indigo action pill, light custom sans
+- [meta](meta.md): Meta. Tech retail store. Photography-first, binary light/dark surfaces, Meta Blue CTAs
+- [midjourney](midjourney.md): Midjourney. AI image generation. Midnight-indigo landing in JetBrains Mono, glass pill buttons, near-white app shell
+- [minimax](minimax.md): Minimax. AI model provider. Bold dark interface with neon accents
+- [mintlify](mintlify.md): Mintlify. Documentation platform. Clean, green-accented, reading-optimized
+- [miro](miro.md): Miro. Visual collaboration. Bright yellow accent, infinite canvas aesthetic
+- [mistral.ai](mistral.ai.md): Mistral AI. Open-weight LLM provider. French-engineered minimalism, purple-toned
+- [mixpanel](mixpanel.md): Mixpanel. Product analytics. Pale hairline-ruled pages, Garnett type, prismatic violet-to-coral glow
+- [monday](monday.md): monday.com. Work OS. Heavy Poppins display, electric-indigo CTA, multi-status accent palette
+- [mongodb](mongodb.md): MongoDB. Document database. Green leaf branding, developer documentation focus
+- [mydealz](mydealz.md): mydealz. German deals community. Dense white-card feed, hot and cold voting pill, brand green
+- [nerdwallet](nerdwallet.md): NerdWallet. Personal finance comparison platform. Deep spruce green, mint washes, near-square corners
+- [netlify](netlify.md): Netlify. Web deployment platform. Large rounded white stages, tight Systemia headlines, electric-cyan pill
+- [nike](nike.md): Nike. Athletic retail. Monochrome UI, massive uppercase Futura, full-bleed photography
+- [nintendo-2001](nintendo-2001.md): Nintendo.com (2001). Y2K "console chrome" web. Brushed-periwinkle beveled metal panels, a halftone-dotted carbon nav glowing amber, outlined Arial-Black box-art wordmarks over circuit-board hero fields, and a pixel Mario welcome bubble.
+- [notion](notion.md): Notion. All-in-one workspace. Warm minimalism, serif headings, soft surfaces
+- [nuxt](nuxt.md): Nuxt. Vue framework. Dark-native neutrals, Outfit display type, single mint-green accent
+- [nvidia](nvidia.md): NVIDIA. GPU computing. Green-black energy, technical power aesthetic
+- [ollama](ollama.md): Ollama. Run LLMs locally. Terminal-first, monochrome simplicity
+- [openai](openai.md): OpenAI. AI research and products. Editorial near-monochrome stage, black ink on paper white, full-bleed imagery
+- [opencode.ai](opencode.ai.md): OpenCode AI. AI coding platform. Developer-centric dark theme
+- [oracle](oracle.md): Oracle. Enterprise cloud and database software. Warm neutral ladder, charcoal-only actions, red saved for the wordmark
+- [oura](oura.md): Oura. Smart ring wellness brand. Warm paper cream, editorial serif, earth-tone accents
+- [palantir](palantir.md): Palantir. Data and defense software. Stark dark industrial system, technical monospace details
+- [paypal](paypal.md): PayPal. Digital payments. Monochrome-first, colossal weight-900 headlines, full-bleed color moments
+- [perplexity](perplexity.md): Perplexity. AI answer engine. Near-white app shell, teal-navy ink instead of black, translucent tonal fills
+- [pinterest](pinterest.md): Pinterest. Visual discovery platform. Red accent, masonry grid, image-first
+- [planetscale](planetscale.md): PlanetScale. Serverless database. Plain-text manual look, single 16px monospace size, ASCII diagrams
+- [playstation](playstation.md): PlayStation. Gaming console retail. Three-surface channel layout, cyan hover-scale interaction
+- [posthog](posthog.md): PostHog. Product analytics. Playful hedgehog branding, developer-friendly dark UI
+- [prisma](prisma.md): Prisma. TypeScript ORM and database. Soft white cards on paper grain, near-black pills, Sora display
+- [ramp](ramp.md): Ramp. Spend management. Near-monochrome white and stone, one grotesque face, acid-lime primary
+- [raycast](raycast.md): Raycast. Productivity launcher. Sleek dark chrome, vibrant gradient accents
+- [renault](renault.md): Renault. French automotive. Vivid aurora gradients, NouvelR proprietary typeface, zero-radius buttons
+- [replicate](replicate.md): Replicate. Run ML models via API. Clean white canvas, code-forward
+- [replit](replit.md): Replit. AI app builder and IDE. Warm cream canvas, glowing prompt box, orange actions, peach bento tiles
+- [resend](resend.md): Resend. Email API for developers. Minimal dark theme, monospace accents
+- [retool](retool.md): Retool. Internal-tools builder. Warm charcoal and bone, light Saans headlines, bone pill buttons, hairline grids
+- [revolut](revolut.md): Revolut. Digital banking. Sleek dark interface, gradient cards, fintech precision
+- [runwayml](runwayml.md): Runway. AI creative-tools platform with an editorial film-festival aesthetic — cinematic dark heroes, paper-white reading bands, single proprietary sans, and pure black pill CTAs.
+- [sanity](sanity.md): Sanity. Headless content platform with a dark-first editorial marketing surface — 112px display type, IBM Plex Mono technical eyebrows, and a single coral-red accent reserved for the highest-priority CTA.
+- [sap](sap.md): SAP. Enterprise business software. White canvas, flat blue bands, application-frame chrome
+- [sentry](sentry.md): Sentry. Error monitoring. Dark dashboard, data-dense, pink-purple accent
+- [shopify](shopify.md): Shopify. E-commerce platform. Dark-first cinematic, neon green accent, ultra-light display type
+- [sketch](sketch.md): Sketch. Mac design tool. Reckless serif over Inter, soft grey canvases, glossy black pills with pastel halos
+- [slack](slack.md): An inspired interpretation of Slacc's design language — a workplace messaging brand built on a deep aubergine primary, with cream-lavender hero gradients, blue 
+- [snowflake](snowflake.md): Snowflake. Data cloud. White and cool-grey bands, one sky-blue action color, heavy Texta display type
+- [spacex](spacex.md): SpaceX. Space technology. Stark black and white, full-bleed imagery, futuristic
+- [spotify](spotify.md): Spotify. Music streaming. Vibrant green on dark, bold type, album-art-driven
+- [squareup](squareup.md): Square. Commerce platform. High-contrast display serif, geometric sans, Square Blue pill CTAs
+- [starbucks](starbucks.md): Starbucks. Coffee retail flagship. Four-tier earth-green system, warm cream canvas, proprietary SoDoSans typography
+- [storybook](storybook.md): Storybook. UI component workshop. Midnight-navy home with pink and blue glows, bright white catalog pages
+- [stripe](stripe.md): Stripe. Payment infrastructure. Signature purple gradients, weight-300 elegance
+- [suno](suno.md): Suno. AI music creation. Near-black listening room, ivory pill buttons, Editorial New serif
+- [supabase](supabase.md): Supabase. Open-source Firebase alternative. Dark emerald theme, code-first
+- [superhuman](superhuman.md): Superhuman. Fast email client. Premium dark UI, keyboard-first, purple glow
+- [svelte](svelte.md): Svelte. Web framework. Editorial near-white paper, DM Serif Display headlines, manual-like reading pages
+- [tailwindcss](tailwindcss.md): Tailwind CSS. Utility-first CSS framework. White drafting sheet with faint rules, huge tight Inter headlines
+- [tesla](tesla.md): Tesla. Electric vehicles. Radical subtraction, cinematic full-viewport photography, Universal Sans
+- [theverge](theverge.md): The Verge. Tech editorial media. Acid-mint and ultraviolet accents, Manuka display type
+- [threads](threads.md): Threads. Social app by Meta. Monochrome content-first shell, black pill buttons, hairline post rows
+- [todoist](todoist.md): Todoist. Task manager. Warm off-white page, Graphik headlines, single tactile red action
+- [together.ai](together.ai.md): Together AI. Open-source AI infrastructure. Technical, blueprint-style design
+- [uber](uber.md): Uber. Mobility platform. Bold black and white, tight type, urban energy
+- [v0](v0.md): v0. AI app builder. Near-monochrome off-white canvas, single prompt box, tightly tracked Geist headlines
+- [vercel](vercel.md): Vercel. Frontend deployment platform. Black and white precision, Geist font
+- [vite](vite.md): Vite. Frontend build tool. Dark hairline-ruled cells, grainy electric-violet texture
+- [vodafone](vodafone.md): Vodafone. Global telecom brand. Monumental uppercase display, Vodafone Red chapter bands
+- [voltagent](voltagent.md): VoltAgent. AI agent framework. Void-black canvas, emerald accent, terminal-native
+- [warp](warp.md): Warp. Modern terminal. Dark IDE-like interface, block-based command UI
+- [webflow](webflow.md): Webflow. Visual web builder. Blue-accented, polished marketing site aesthetic
+- [wired](wired.md): WIRED. Tech magazine. Paper-white broadsheet density, custom serif, ink-blue links
+- [wise](wise.md): Wise. International money transfer. Bright green accent, friendly and clear
+- [x.ai](x.ai.md): xAI. Elon Musk's AI lab. Stark monochrome, futuristic minimalism
+- [ysl](ysl.md): Saint Laurent. Luxury fashion house. Severe black-on-white storefront, small uppercase Helvetica, square corners
+- [zapier](zapier.md): Zapier. Automation platform. Warm orange, friendly illustration-driven

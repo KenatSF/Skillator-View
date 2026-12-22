@@ -1,0 +1,115 @@
+# Reporte de utilidad
+
+Revisión del 22 de diciembre de 2026 de los 13 repositorios de la carpeta Skills. Se revisaron 12. El que falta es `affaan-m/ECC`.
+
+## Resumen
+
+| Repositorio | Veredicto | Qué quedó aquí |
+|---|---|---|
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | **Usar** | Plugin `emil`, 23 skills |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | **Usar** | Plugin `impeccable`, 1 skill con 24 comandos |
+| [nutlope/hallmark](https://github.com/nutlope/hallmark) | **Usar** | Plugin `hallmark`, 1 skill |
+| [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) | **Usar** | Plugin `antislop`, 6 de 7 skills |
+| [morluto/rea](https://github.com/morluto/rea) | **Usar si haces ingeniería inversa** | Plugin `rea`, 1 skill |
+| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | **Usar si investigas tendencias** | Plugin `last30days`, 1 skill |
+| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | **Usar si haces SEO** | Plugin `seo`, 25 de 30 skills |
+| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | **Adaptado** | Plugin `design-md`, 134 referencias y una skill nueva |
+| [grafana/k6](https://github.com/grafana/k6) | **Adaptado** | Plugin `k6`, una skill nueva |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | **Parcial** | Plugin `ui-ux-pro-max`, 1 de 7 skills |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | **Casi nada** | Plugin `taste-copywriting`, 1 skill |
+| [karpathy/llm-council](https://github.com/karpathy/llm-council) | **Descartado** | Nada |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | **Sin revisar** | Nada |
+
+Si solo vas a usar tres, usa `emil`, `impeccable` y `antislop`.
+
+## Uno por uno
+
+### emilkowalski/skills
+
+**Es la mejor de la lista.** Son instrucciones en texto, sin scripts, hooks ni red. Cada skill hace una cosa: crear una animación, volverla interrumpible, quitar las que sobran o corregir saltos de contenido. Se copió el conjunto completo porque unas citan a otras.
+
+### pbakaus/impeccable
+
+**La mejor para mejorar una interfaz que ya existe.** Critica, audita, pule, ajusta tipografía y revisa accesibilidad.
+
+- La primera vez descarga un programa desde las versiones publicadas del autor en GitHub y comprueba su huella SHA-256. Si no puede, trabaja sin él.
+- Se quitaron los hooks. Corrían ese programa al iniciar la sesión, después de cada edición y al terminar cada turno.
+
+### nutlope/hallmark
+
+**La mejor para una página nueva desde cero.** Trae 50 temas con imagen y un verificador del resultado. No sirve para retocar un diseño existente. Pesa 6.9 MB, casi todo imágenes de los temas.
+
+### miqdadbadjuber/anti-slop
+
+**Buen filtro final** para que una interfaz o un texto no parezcan generados. También reproduce una captura o una página 1:1 y calcula contraste. Se dejó fuera `antislop-code`, porque pstack ya hace eso con `no-comments`.
+
+### morluto/rea
+
+**Seria y especializada.** Explica cómo funciona una app, un paquete o un binario, con evidencia. La skill son instrucciones, y el trabajo lo hace el paquete `rea-agents` de npm. Se tomó la variante que fija la versión 7.1.0. Úsala solo con software que tengas derecho a analizar.
+
+### mvanhorn/last30days-skill
+
+**Útil para saber qué se dice hoy de un tema.** Consulta Reddit, Hacker News, GitHub, Polymarket y más.
+
+- Necesita Python 3.12 o posterior. La primera vez descarga un programa del autor y verifica su huella.
+- X necesita una clave o leer las cookies de tu navegador. Las cookies solo se leen si tú lo autorizas.
+- Se quitaron 14 MB de demos y un hook que leía la conversación al terminar cada turno.
+
+### AgriciDaniel/claude-seo
+
+**Muy completa, y la más pesada de preparar.** Cubre auditoría técnica, contenido, datos estructurados, SEO local y presencia en buscadores con IA.
+
+- Hay que correr una vez su instalador, que crea un entorno de Python propio.
+- Se dejaron fuera cinco skills que exigen cuenta o clave propia: Bing, DataForSEO, generación de imágenes, PostHog y Shopify.
+- Se quitaron sus hooks, que se ejecutaban en cada lectura, edición y búsqueda. Uno era una protección: impedía que el agente abriera las credenciales guardadas en `~/.config/claude-seo`. Si guardas claves ahí, no le pidas al agente que lea esa carpeta.
+- Aquí el plugin se llama `seo`, porque Claude Code no acepta nombres de plugin que empiecen por `claude-`.
+
+### VoltAgent/awesome-design-md
+
+**No es una skill.** Son 134 archivos `DESIGN.md` que describen el estilo de sitios conocidos. Sirven mucho, porque `impeccable`, `hallmark` y `antislop` piden justo ese archivo. Se escribió una skill que elige uno y lo adapta. Las marcas son de sus dueños, así que la skill quita nombre, logo y color exacto.
+
+### grafana/k6
+
+**No es una skill.** Es un programa de pruebas de carga, muy bueno, con licencia AGPL. No se copió su código. Se escribió una skill breve que enseña al agente a usarlo y a no reportar mediciones inválidas. Tienes que instalar k6 aparte.
+
+### nextlevelbuilder/ui-ux-pro-max-skill
+
+**Vale por su buscador local** de paletas, tipografías, reglas de UX y guías por tecnología. Las otras seis skills del repositorio son genéricas y repiten lo que ya cubren las demás. Una parte necesita APIs de pago.
+
+### Leonxlnx/taste-skill
+
+**No compensa.** La skill principal pesa 114 MB, instala un hook que puede retener un turno hasta 10 minutos y hace lo mismo que `hallmark` e `impeccable`. Solo se rescató la de textos de interfaz, que es corta y buena.
+
+### karpathy/llm-council
+
+**No es una skill.** Es una aplicación web para preguntar a varios modelos y combinar respuestas. No tiene licencia, así que no se puede redistribuir, y su autor avisa que no le dará soporte. pstack ya cubre la idea con `arena` e `interrogate`.
+
+### affaan-m/ECC
+
+**Sin revisar.** No hubo acceso al repositorio durante la revisión, así que no hay veredicto.
+
+## Qué se probó
+
+Todo se probó en Linux con Claude Code y tu fork de pstack instalado.
+
+| Prueba | Resultado |
+|---|---|
+| Instalar los 12 plugins junto a pstack | Las 63 skills cargan sin errores ni nombres repetidos |
+| Validador de `cursor_plugins` con los manifiestos de Cursor y de Claude | Pasa |
+| `poteto-mode` con `skillator` | Eligió `emil:interrupt-ui` y corrigió el error, con comprobación en el navegador |
+| `poteto-mode` sin nombrar ninguna skill | Encontró `emil:interrupt-ui` por su cuenta |
+| `poteto-mode` delegando a un subagente | El subagente recibió la ruta y leyó `taste-copywriting` |
+| `impeccable` sin nadie que responda | Terminó sin detenerse a preguntar |
+| `antislop` sin nadie que responda | Terminó, eligió el modo y lo dijo |
+| Skills reservadas para ti | El agente no las abre y te da el comando |
+| k6 contra un servidor local | Distingue bien éxito, límite superado, carga insuficiente y error de script |
+| `seo` | El instalador funciona y revisa una página de prueba |
+| `rea` | Encontró el endpoint de una app de prueba en JavaScript |
+| `ui-ux-pro-max` y los temas de `hallmark` | Sus buscadores responden |
+
+Sin probar:
+
+- **Cursor.** El formato es válido, pero no se instaló ahí.
+- **`last30days` con datos reales.** Arranca, pero la red de la prueba bloqueaba Reddit y Hacker News.
+- **`antislop-pixel`, las 25 skills de `seo` una por una y las 23 de `emil` una por una.** Se comprobó que cargan y que sus enlaces existen.
+- **Binarios nativos en `rea`** y todo lo que pide claves de pago.

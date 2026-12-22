@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/miqdadbadjuber/anti-slop",
+  "commit": "39f240b9d6fbc435ea77ab640dfd1b1df9dc54af",
+  "license": "MIT",
+  "omitted": [
+    "skills/antislop-code: pstack's no-comments does the same job and poteto-mode already runs it.",
+    "contrast MCP server: antislop-human/contrast-check.py gives the same result without a server in every session."
+  ]
+}
