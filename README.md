@@ -11,6 +11,7 @@ Skills para agentes extraídas de repositorios públicos, listas para usarse jun
 /plugin marketplace add KenatSF/Skillator-View
 /plugin install skillator@skillator-view
 /plugin install emil@skillator-view
+/plugin install impeccable@skillator-view
 ```
 
 Mientras `main` no tenga estos archivos, agrega el marketplace por rama:
