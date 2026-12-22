@@ -101,6 +101,8 @@ Todo se probó en Linux con Claude Code y tu fork de pstack instalado.
 | `poteto-mode` delegando a un subagente | El subagente recibió la ruta y leyó `taste-copywriting` |
 | `impeccable` sin nadie que responda | Terminó sin detenerse a preguntar |
 | `antislop` sin nadie que responda | Terminó, eligió el modo y lo dijo |
+| `hallmark` sin nadie que responda | Creó la landing en unos 10 minutos y pasa su verificador. La prueba se cortó a los 14 minutos, antes del informe final |
+| Instalar desde GitHub | Funciona |
 | Skills reservadas para ti | El agente no las abre y te da el comando |
 | k6 contra un servidor local | Distingue bien éxito, límite superado, carga insuficiente y error de script |
 | `seo` | El instalador funciona y revisa una página de prueba |

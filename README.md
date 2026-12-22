@@ -13,6 +13,12 @@ Skills para agentes extraídas de repositorios públicos, listas para usarse jun
 /plugin install emil@skillator-view
 ```
 
+Mientras `main` no tenga estos archivos, agrega el marketplace por rama:
+
+```
+/plugin marketplace add https://github.com/KenatSF/Skillator-View.git#claude/dazzling-knuth-0rzgzc
+```
+
 `skillator` es el enrutador y conviene instalarlo siempre. Del resto, instala solo lo que uses. La [guía](docs/GUIA.md#qué-instalar) propone combinaciones.
 
 ## Instalar en Cursor
