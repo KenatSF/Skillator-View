@@ -1,6 +1,6 @@
 # Skillator-View
 
-Skills para agentes extraídas de repositorios públicos, listas para usarse junto a pstack y su `poteto-mode`. Son 63 skills en 12 plugins, para Claude Code y para Cursor.
+Skills para agentes extraídas de repositorios públicos, listas para usarse junto a pstack y su `poteto-mode`. Son 76 skills en 13 plugins, para Claude Code y para Cursor.
 
 - [Guía de uso](docs/GUIA.md): cuándo usar cada skill y qué escribir.
 - [Reporte](docs/REPORTE.md): qué tan útil es cada repositorio revisado y qué se tomó de él.

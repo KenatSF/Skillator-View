@@ -9,8 +9,14 @@
       "author": "Emil Kowalski",
       "description": "Motion, gestures and interface polish by Emil Kowalski. 23 skills to build, review, fix or remove web, React Native and Swift UI motion.",
       "copy": [
-        { "from": "skills", "to": "skills" },
-        { "from": "LICENSE", "to": "LICENSE" }
+        {
+          "from": "skills",
+          "to": "skills"
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        }
       ]
     },
     {
@@ -21,8 +27,17 @@
       "author": "Miqdad Badjuber",
       "description": "Filter that removes generic AI look and copy from interfaces, with accessibility, mobile layout and 1:1 reference reproduction.",
       "copy": [
-        { "from": "skills", "to": "skills", "exclude": ["antislop-code"] },
-        { "from": "LICENSE", "to": "LICENSE" }
+        {
+          "from": "skills",
+          "to": "skills",
+          "exclude": [
+            "antislop-code"
+          ]
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        }
       ],
       "omitted": [
         "skills/antislop-code: pstack's no-comments does the same job and poteto-mode already runs it.",
@@ -37,11 +52,26 @@
       "author": "Paul Bakaus",
       "description": "Design, critique, audit and polish a frontend with 24 commands. Strongest on interfaces that already exist.",
       "copy": [
-        { "from": "cursor-plugin/skills/impeccable", "to": "skills/impeccable" },
-        { "from": "plugin/agents", "to": "agents" },
-        { "from": "cursor-plugin/agents", "to": "cursor/agents" },
-        { "from": "LICENSE", "to": "LICENSE" },
-        { "from": "NOTICE.md", "to": "NOTICE.md" }
+        {
+          "from": "cursor-plugin/skills/impeccable",
+          "to": "skills/impeccable"
+        },
+        {
+          "from": "plugin/agents",
+          "to": "agents"
+        },
+        {
+          "from": "cursor-plugin/agents",
+          "to": "cursor/agents"
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        },
+        {
+          "from": "NOTICE.md",
+          "to": "NOTICE.md"
+        }
       ],
       "cursorAgents": "./cursor/agents/",
       "omitted": [
@@ -57,10 +87,24 @@
       "author": "Nutlope",
       "description": "Build a new page from one of fifty themes, then lint the rendered result. For new pages, not for editing an existing design.",
       "copy": [
-        { "from": "skills/hallmark", "to": "skills/hallmark", "exclude": ["scripts/fixtures", "scripts/install.mjs", "*.test.mjs", "agents"] },
-        { "from": "LICENSE", "to": "LICENSE" }
+        {
+          "from": "skills/hallmark",
+          "to": "skills/hallmark",
+          "exclude": [
+            "scripts/fixtures",
+            "scripts/install.mjs",
+            "*.test.mjs",
+            "agents"
+          ]
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        }
       ],
-      "omitted": ["scripts/install.mjs, tests and fixtures: installer and upstream test material."]
+      "omitted": [
+        "scripts/install.mjs, tests and fixtures: installer and upstream test material."
+      ]
     },
     {
       "name": "ui-ux-pro-max",
@@ -70,8 +114,17 @@
       "author": "nextlevelbuilder",
       "description": "Local searchable design data: styles, palettes, font pairings, UX rules, charts and guidance for 23 stacks.",
       "copy": [
-        { "from": ".claude/skills/ui-ux-pro-max", "to": "skills/ui-ux-pro-max", "exclude": ["scripts/tests"] },
-        { "from": "LICENSE", "to": "LICENSE" }
+        {
+          "from": ".claude/skills/ui-ux-pro-max",
+          "to": "skills/ui-ux-pro-max",
+          "exclude": [
+            "scripts/tests"
+          ]
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        }
       ],
       "omitted": [
         "banner-design, brand, design, design-system, slides, ui-styling: generic claudekit skills that overlap the ones here. Parts of design need paid image APIs."
@@ -85,8 +138,14 @@
       "author": "Leonxlnx",
       "description": "Write interface and landing page copy in plain language.",
       "copy": [
-        { "from": "skills/taste-copywriting", "to": "skills/taste-copywriting" },
-        { "from": "LICENSE", "to": "LICENSE" }
+        {
+          "from": "skills/taste-copywriting",
+          "to": "skills/taste-copywriting"
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        }
       ],
       "omitted": [
         "skills/taste-skill: 114 MB, installs a Stop hook that can hold a turn for 10 minutes, and does the same job as hallmark and impeccable."
@@ -100,15 +159,54 @@
       "author": "AgriciDaniel",
       "description": "SEO audits: technical, content, schema, Core Web Vitals, local, international and AI search. Needs a one-time setup.",
       "copy": [
-        { "from": "skills", "to": "skills", "exclude": ["seo-bing", "seo-dataforseo", "seo-image-gen", "seo-posthog", "seo-shopify"] },
-        { "from": "agents", "to": "agents", "exclude": ["seo-dataforseo.md", "seo-image-gen.md", "seo-posthog.md"] },
-        { "from": "scripts", "to": "scripts" },
-        { "from": "data", "to": "data" },
-        { "from": "schema", "to": "schema" },
-        { "from": "assets/framework.svg", "to": "assets/framework.svg" },
-        { "from": "requirements.txt", "to": "requirements.txt" },
-        { "from": "pyproject.toml", "to": "pyproject.toml" },
-        { "from": "LICENSE", "to": "LICENSE" }
+        {
+          "from": "skills",
+          "to": "skills",
+          "exclude": [
+            "seo-bing",
+            "seo-dataforseo",
+            "seo-image-gen",
+            "seo-posthog",
+            "seo-shopify"
+          ]
+        },
+        {
+          "from": "agents",
+          "to": "agents",
+          "exclude": [
+            "seo-dataforseo.md",
+            "seo-image-gen.md",
+            "seo-posthog.md"
+          ]
+        },
+        {
+          "from": "scripts",
+          "to": "scripts"
+        },
+        {
+          "from": "data",
+          "to": "data"
+        },
+        {
+          "from": "schema",
+          "to": "schema"
+        },
+        {
+          "from": "assets/framework.svg",
+          "to": "assets/framework.svg"
+        },
+        {
+          "from": "requirements.txt",
+          "to": "requirements.txt"
+        },
+        {
+          "from": "pyproject.toml",
+          "to": "pyproject.toml"
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        }
       ],
       "omitted": [
         "The plugin is called seo here. Claude Code reserves plugin names that start with claude-.",
@@ -125,8 +223,21 @@
       "author": "Matt Van Horn",
       "description": "Research what people said about a topic in the last 30 days on Reddit, Hacker News, GitHub, X, YouTube and more.",
       "copy": [
-        { "from": "skills/last30days", "to": "skills/last30days", "exclude": ["assets", "agents", "scripts/build-skill.sh", "scripts/test-v1-vs-v2.sh", "scripts/test_device_auth.py"] },
-        { "from": "LICENSE", "to": "LICENSE" }
+        {
+          "from": "skills/last30days",
+          "to": "skills/last30days",
+          "exclude": [
+            "assets",
+            "agents",
+            "scripts/build-skill.sh",
+            "scripts/test-v1-vs-v2.sh",
+            "scripts/test_device_auth.py"
+          ]
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        }
       ],
       "omitted": [
         "assets: 14 MB of demo images and audio that no instruction or script reads.",
@@ -141,8 +252,14 @@
       "author": "morluto",
       "description": "Reverse engineer shipped apps, packages and binaries from evidence. Uses the rea-agents npm package.",
       "copy": [
-        { "from": ".cursor-plugin/skills", "to": "skills" },
-        { "from": "LICENSE", "to": "LICENSE" }
+        {
+          "from": ".cursor-plugin/skills",
+          "to": "skills"
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        }
       ],
       "omitted": [
         "MCP server registration: run npx rea-agents setup if you want it. The JavaScript and Electron path works without it.",
@@ -157,9 +274,91 @@
       "license": "MIT",
       "author": "VoltAgent",
       "description": "134 DESIGN.md files that describe the visual language of known sites, with a skill that picks and applies one.",
-      "copy": [{ "from": "LICENSE", "to": "LICENSE" }],
-      "designMd": { "from": "design-md", "readme": "README.md", "to": "skills/design-md/library" },
-      "omitted": ["SKILL.md is ours. Upstream ships only the DESIGN.md files."]
+      "copy": [
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        }
+      ],
+      "designMd": {
+        "from": "design-md",
+        "readme": "README.md",
+        "to": "skills/design-md/library"
+      },
+      "omitted": [
+        "SKILL.md is ours. Upstream ships only the DESIGN.md files."
+      ]
+    },
+    {
+      "name": "ecc-picks",
+      "repo": "affaan-m/ECC",
+      "commit": "2cf567c031dc11b42375b90924b6bbeed6bed43e",
+      "license": "MIT",
+      "author": "Affaan Mustafa",
+      "description": "Backend, infrastructure, security and testing references: databases, APIs, Kubernetes, Terraform, OWASP and Playwright. 13 skills picked from ECC.",
+      "copy": [
+        {
+          "from": "skills/database-migrations",
+          "to": "skills/database-migrations"
+        },
+        {
+          "from": "skills/postgres-patterns",
+          "to": "skills/postgres-patterns"
+        },
+        {
+          "from": "skills/redis-patterns",
+          "to": "skills/redis-patterns"
+        },
+        {
+          "from": "skills/api-design",
+          "to": "skills/api-design"
+        },
+        {
+          "from": "skills/contract-first",
+          "to": "skills/contract-first"
+        },
+        {
+          "from": "skills/deployment-patterns",
+          "to": "skills/deployment-patterns"
+        },
+        {
+          "from": "skills/kubernetes-patterns",
+          "to": "skills/kubernetes-patterns"
+        },
+        {
+          "from": "skills/terraform-patterns",
+          "to": "skills/terraform-patterns"
+        },
+        {
+          "from": "skills/security-review",
+          "to": "skills/security-review"
+        },
+        {
+          "from": "skills/web-perimeter-owasp-2025-audit",
+          "to": "skills/web-perimeter-owasp-2025-audit"
+        },
+        {
+          "from": "skills/mcp-dependency-review",
+          "to": "skills/mcp-dependency-review"
+        },
+        {
+          "from": "skills/e2e-testing",
+          "to": "skills/e2e-testing"
+        },
+        {
+          "from": "skills/click-path-audit",
+          "to": "skills/click-path-audit"
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        }
+      ],
+      "omitted": [
+        "The other 316 skills: many replace pstack's own workflow (planning, TDD, verification, orchestration), and the rest are language basics or niche business topics.",
+        "72 agents, commands, rules and hooks: they are a second workflow that competes with poteto-mode.",
+        "The plugin is called ecc-picks so it does not collide with upstream's ecc plugin."
+      ]
     }
   ],
   "own": [

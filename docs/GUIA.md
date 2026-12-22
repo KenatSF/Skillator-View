@@ -38,6 +38,7 @@ Cada plugin activo añade sus descripciones a todas tus sesiones. Instala por ti
 | Landing o sitio nuevo | `hallmark`, `design-md`, `taste-copywriting` |
 | SEO | `seo` |
 | Rendimiento de un servidor | `k6` |
+| Backend, infraestructura y seguridad | `ecc-picks` |
 | Investigación | `last30days`, `rea` |
 | Consultas rápidas de diseño | `ui-ux-pro-max` |
 
@@ -45,7 +46,7 @@ Cada plugin activo añade sus descripciones a todas tus sesiones. Instala por ti
 
 | Plugin | Qué necesita |
 |---|---|
-| `emil`, `taste-copywriting`, `design-md`, `skillator` | Nada |
+| `emil`, `taste-copywriting`, `design-md`, `ecc-picks`, `skillator` | Nada |
 | `ui-ux-pro-max` | Python 3 |
 | `antislop` | Python 3 para medir contraste. `antislop-pixel` necesita además su `requirements.txt`, Chromium de Playwright y ffmpeg |
 | `hallmark` | Node. Para revisar la página ya dibujada, `puppeteer-core` y Chrome |
@@ -230,6 +231,28 @@ Si tienes el código, usa `how` de pstack.
 | `k6:k6` | Medir una API con carga | "Usa k6. ¿Aguanta /api/items 200 peticiones por segundo en staging?" |
 
 Encaja en Perf issue y Hillclimb. Los números pasan por `benchmark-checklist` antes de reportarse. No prueba contra producción sin tu permiso explícito.
+
+### ecc-picks: backend, infraestructura y seguridad
+
+Encajan en Feature, Bug fix y Refactoring. Son referencias: el agente las lee y sigue con el flujo de pstack.
+
+| Skill | Cuándo | Ejemplo |
+|---|---|---|
+| `ecc-picks:database-migrations` | Cambiar un esquema sin caídas | "Usa database-migrations. Renombra username a display_name sin downtime" |
+| `ecc-picks:postgres-patterns` | Índices, tipos y consultas lentas | "Usa postgres-patterns. Esta consulta tarda 4 segundos" |
+| `ecc-picks:redis-patterns` | Caché, bloqueos y límites de uso | "Usa redis-patterns y agrega caché al catálogo" |
+| `ecc-picks:api-design` | Diseñar o revisar una API REST | "Usa api-design y define los endpoints de pedidos" |
+| `ecc-picks:contract-first` | Frontend y backend avanzan a la vez | "Usa contract-first. Escribe primero el OpenAPI de facturas" |
+| `ecc-picks:deployment-patterns` | CI/CD, salud del servicio y vuelta atrás | "Usa deployment-patterns y agrega rollback al pipeline" |
+| `ecc-picks:kubernetes-patterns` | Manifiestos y fallos en el clúster | "Usa kubernetes-patterns. El pod se reinicia sin parar" |
+| `ecc-picks:terraform-patterns` | Módulos, estado y plan seguro | "Usa terraform-patterns y separa staging de producción" |
+| `ecc-picks:security-review` | Código con login, pagos o datos del usuario | "Usa ecc-picks:security-review en el endpoint de subida" |
+| `ecc-picks:web-perimeter-owasp-2025-audit` | Revisar desde fuera un sitio tuyo | "Usa web-perimeter-owasp-2025-audit en nuestro staging" |
+| `ecc-picks:mcp-dependency-review` | Paquetes sin versión fija en tu configuración MCP | "Usa mcp-dependency-review con .mcp.json" |
+| `ecc-picks:e2e-testing` | Pruebas de Playwright | "Usa e2e-testing. La prueba de login falla a veces" |
+| `ecc-picks:click-path-audit` | Un botón no hace lo que promete | "Usa click-path-audit en la bandeja de correo" |
+
+El agente te pide permiso antes de tocar una base compartida, aplicar Terraform o escribir en un clúster que no sea local.
 
 ## Recetas
 

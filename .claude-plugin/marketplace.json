@@ -64,6 +64,11 @@
       "name": "design-md",
       "source": "./plugins/design-md",
       "description": "134 DESIGN.md files that describe the visual language of known sites, with a skill that picks and applies one."
+    },
+    {
+      "name": "ecc-picks",
+      "source": "./plugins/ecc-picks",
+      "description": "Backend, infrastructure, security and testing references: databases, APIs, Kubernetes, Terraform, OWASP and Playwright. 13 skills picked from ECC."
     }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "name": "ecc-picks",
+  "description": "Backend, infrastructure, security and testing references: databases, APIs, Kubernetes, Terraform, OWASP and Playwright. 13 skills picked from ECC.",
+  "author": {
+    "name": "Affaan Mustafa"
+  },
+  "homepage": "https://github.com/affaan-m/ECC",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT"
+}

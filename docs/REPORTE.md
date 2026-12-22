@@ -1,6 +1,6 @@
 # Reporte de utilidad
 
-Revisión del 22 de diciembre de 2026 de los 13 repositorios de la carpeta Skills. Se revisaron 12. El que falta es `affaan-m/ECC`.
+Revisión del 22 de diciembre de 2026 de los 13 repositorios de la carpeta Skills.
 
 ## Resumen
 
@@ -18,7 +18,7 @@ Revisión del 22 de diciembre de 2026 de los 13 repositorios de la carpeta Skill
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | **Parcial** | Plugin `ui-ux-pro-max`, 1 de 7 skills |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | **Casi nada** | Plugin `taste-copywriting`, 1 skill |
 | [karpathy/llm-council](https://github.com/karpathy/llm-council) | **Descartado** | Nada |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | **Sin revisar** | Nada |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | **Parcial** | Plugin `ecc-picks`, 13 de 329 skills |
 
 Si solo vas a usar tres, usa `emil`, `impeccable` y `antislop`.
 
@@ -86,7 +86,11 @@ Si solo vas a usar tres, usa `emil`, `impeccable` y `antislop`.
 
 ### affaan-m/ECC
 
-**Sin revisar.** No hubo acceso al repositorio durante la revisión, así que no hay veredicto.
+**Buen material dentro de un sistema que compite con pstack.** Trae 329 skills, 72 agentes, comandos, reglas y 31 hooks. Su instalación completa impone otro flujo de planeación, pruebas y revisión. No lo instales junto a `poteto-mode`.
+
+- Se tomaron 13 skills que cubren lo que ni pstack ni los demás repositorios tienen: bases de datos, APIs, despliegue, Kubernetes, Terraform, seguridad y Playwright.
+- Se dejó fuera el resto: skills de flujo que chocan con pstack, guías básicas por lenguaje y temas de nicho, como aduanas, salud o criptomonedas.
+- La selección se hizo por nombre, descripción y tamaño. No se leyeron las 329 a fondo. Si necesitas otra, por ejemplo de Django, Laravel o Kotlin, agrégala en `sources.json` y corre `scripts/sync.mjs`.
 
 ## Qué se probó
 
@@ -94,7 +98,7 @@ Todo se probó en Linux con Claude Code y tu fork de pstack instalado.
 
 | Prueba | Resultado |
 |---|---|
-| Instalar los 12 plugins junto a pstack | Las 63 skills cargan sin errores ni nombres repetidos |
+| Instalar los 13 plugins junto a pstack | Las 76 skills cargan sin errores ni nombres repetidos |
 | Validador de `cursor_plugins` con los manifiestos de Cursor y de Claude | Pasa |
 | `poteto-mode` con `skillator` | Eligió `emil:interrupt-ui` y corrigió el error, con comprobación en el navegador |
 | `poteto-mode` sin nombrar ninguna skill | Encontró `emil:interrupt-ui` por su cuenta |
@@ -103,6 +107,7 @@ Todo se probó en Linux con Claude Code y tu fork de pstack instalado.
 | `antislop` sin nadie que responda | Terminó, eligió el modo y lo dijo |
 | `hallmark` sin nadie que responda | Creó la landing en unos 10 minutos y pasa su verificador. La prueba se cortó a los 14 minutos, antes del informe final |
 | Instalar desde GitHub | Funciona |
+| `poteto-mode` con una migración de base de datos | Eligió `ecc-picks:database-migrations` y escribió los cuatro pasos sin caída. La prueba se cortó por tiempo mientras ensayaba con 40 millones de filas |
 | Skills reservadas para ti | El agente no las abre y te da el comando |
 | k6 contra un servidor local | Distingue bien éxito, límite superado, carga insuficiente y error de script |
 | `seo` | El instalador funciona y revisa una página de prueba |
@@ -113,5 +118,5 @@ Sin probar:
 
 - **Cursor.** El formato es válido, pero no se instaló ahí.
 - **`last30days` con datos reales.** Arranca, pero la red de la prueba bloqueaba Reddit y Hacker News.
-- **`antislop-pixel`, las 25 skills de `seo` una por una y las 23 de `emil` una por una.** Se comprobó que cargan y que sus enlaces existen.
+- **`antislop-pixel`, las 25 skills de `seo`, las 23 de `emil` y las 13 de `ecc-picks` una por una.** Se comprobó que cargan y que sus enlaces existen.
 - **Binarios nativos en `rea`** y todo lo que pide claves de pago.
