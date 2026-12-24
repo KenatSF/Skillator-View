@@ -19,6 +19,9 @@ Revisión del 22 de diciembre de 2026 de los 13 repositorios de la carpeta Skill
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | **Casi nada** | Plugin `taste-copywriting`, 1 skill |
 | [karpathy/llm-council](https://github.com/karpathy/llm-council) | **Descartado** | Nada |
 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | **Parcial** | Plugin `ecc-picks`, 13 de 329 skills |
+| [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | **Adaptado** | Plugin `modern-web`, 2 skills y 217 guías |
+| [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | **Usar si haces anuncios** | Plugin `paid-ads`, 34 skills |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | **Parcial** | Plugin `marketing-picks`, 16 de 53 skills |
 
 Si solo vas a usar tres, usa `emil`, `impeccable` y `antislop`.
 
@@ -91,6 +94,36 @@ Si solo vas a usar tres, usa `emil`, `impeccable` y `antislop`.
 - Se tomaron 13 skills que cubren lo que ni pstack ni los demás repositorios tienen: bases de datos, APIs, despliegue, Kubernetes, Terraform, seguridad y Playwright.
 - Se dejó fuera el resto: skills de flujo que chocan con pstack, guías básicas por lenguaje y temas de nicho, como aduanas, salud o criptomonedas.
 - La selección se hizo por nombre, descripción y tamaño. No se leyeron las 329 a fondo. Si necesitas otra, por ejemplo de Django, Laravel o Kotlin, agrégala en `sources.json` y corre `scripts/sync.mjs`.
+
+## Tres repositorios agregados
+
+Revisión del 24 de diciembre de 2026. Los tres se leyeron sin ejecutar su código.
+
+### GoogleChrome/modern-web-guidance
+
+**Flujo.** Su skill principal busca y descarga guías con `npx modern-web-guidance@latest` antes de escribir código web. La segunda, `chrome-extensions`, son instrucciones con archivos de referencia.
+
+- Ese `npx` corre la última versión publicada, sin revisión, y tiene telemetría activa por defecto: envía a Google las búsquedas del agente y las guías que pide.
+- Las guías ya están en el repositorio como texto. Se copiaron con sus enlaces apuntando a los archivos locales y se escribió una skill que las busca.
+- Se pierde `legacy-scan`, que solo existe en el programa de npm.
+
+### AgriciDaniel/claude-ads
+
+**Flujo.** `ads` recibe el pedido y lo pasa a una skill. Alta del cliente, lectura de tus exportaciones, diagnóstico con Python, un subagente por plataforma, calificación (solo Google y Meta) y reporte. Los cambios salen como borrador.
+
+- No se encontró código que escriba en una cuenta de anuncios. Con un servidor MCP que sí escriba, el freno es solo texto.
+- `ads-generate` y `ads-photoshoot` llaman APIs de imagen de pago y el código no pone tope de gasto.
+- Se dejaron fuera la interfaz opcional con hooks y los instaladores.
+
+### coreyhaines31/marketingskills
+
+**Flujo.** `product-marketing` escribe `.agents/product-marketing.md` y las demás lo leen antes de preguntar. Cada una se apoya en referencias y nombra a sus vecinas.
+
+- Se tomaron 16 de 53: las que no repiten `seo`, no piden cuentas de pago, no envían mensajes masivos ni programan tareas solas.
+- Se dejaron fuera sus 71 programas de línea de comandos y `AGENTS.md`, que pide consultar versiones en internet en cada sesión.
+- Algunas skills nombran socios que pagan y productos del autor. El texto se dejó igual.
+
+Las 16 skills, las 34 de `paid-ads` y las 2 de `modern-web` se comprobaron con `scripts/validate.mjs`. No se ha corrido el setup de `paid-ads` ni se han instalado en Cursor.
 
 ## Qué se probó
 

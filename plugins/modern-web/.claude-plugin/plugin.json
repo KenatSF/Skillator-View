@@ -1,0 +1,10 @@
+{
+  "name": "modern-web",
+  "description": "217 local guides to current HTML, CSS and browser APIs with support notes and fallbacks, plus a skill to build and publish Chrome extensions.",
+  "author": {
+    "name": "Google Chrome"
+  },
+  "homepage": "https://github.com/GoogleChrome/modern-web-guidance",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "Apache-2.0 AND CC-BY-4.0"
+}

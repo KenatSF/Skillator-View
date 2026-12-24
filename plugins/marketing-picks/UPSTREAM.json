@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/coreyhaines31/marketingskills",
+  "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+  "license": "MIT",
+  "omitted": [
+    "seo-audit, ai-seo, schema, programmatic-seo, site-architecture, competitors, content-strategy, link-building: the seo plugin covers them, and seo-audit has the same name.",
+    "copy-editing, marketing-council: antislop, taste-copywriting and pstack's arena cover them.",
+    "ads, ad-creative, conversion-tracking, attribution: paid-ads covers paid media.",
+    "cold-email, prospecting, sms: bulk outreach that handles other people's contact data.",
+    "marketing-loops: schedules unattended jobs. reverse-engineer-marketing: its script queries many external services.",
+    "The other 18 skills: niche channels or work the 16 already cover.",
+    "tools (CLIs, integration guides, partner registry): each needs its own account or key, and some send email.",
+    "AGENTS.md and CLAUDE.md: they tell the agent to fetch VERSIONS.md from the internet every session.",
+    "evals: upstream test prompts.",
+    "Some skills name paid partners (marked with a diamond) or the maintainer's own products. Upstream's text is unchanged."
+  ]
+}

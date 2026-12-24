@@ -1,0 +1,10 @@
+{
+  "name": "marketing-picks",
+  "description": "Marketing for a product: positioning, customer research, sales copy, conversion, pricing, launch, email, social, analytics and A/B tests. 16 skills picked from marketingskills.",
+  "author": {
+    "name": "Corey Haines"
+  },
+  "homepage": "https://github.com/coreyhaines31/marketingskills",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT"
+}

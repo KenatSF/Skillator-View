@@ -1,0 +1,10 @@
+{
+  "name": "paid-ads",
+  "description": "Paid advertising audits, budget math, attribution, creative and reports for Google, Meta and ten more platforms. Works from account exports. Optional Python setup.",
+  "author": {
+    "name": "AgriciDaniel"
+  },
+  "homepage": "https://github.com/AgriciDaniel/claude-ads",
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT"
+}

@@ -39,6 +39,9 @@ Cada plugin activo añade sus descripciones a todas tus sesiones. Instala por ti
 | SEO | `seo` |
 | Rendimiento de un servidor | `k6` |
 | Backend, infraestructura y seguridad | `ecc-picks` |
+| HTML, CSS y APIs del navegador, o una extensión de Chrome | `modern-web` |
+| Anuncios pagados | `paid-ads` |
+| Marketing de un producto | `marketing-picks` |
 | Investigación | `last30days`, `rea` |
 | Consultas rápidas de diseño | `ui-ux-pro-max` |
 
@@ -46,7 +49,9 @@ Cada plugin activo añade sus descripciones a todas tus sesiones. Instala por ti
 
 | Plugin | Qué necesita |
 |---|---|
-| `emil`, `taste-copywriting`, `design-md`, `ecc-picks`, `skillator` | Nada |
+| `emil`, `taste-copywriting`, `design-md`, `ecc-picks`, `modern-web`, `skillator` | Nada |
+| `marketing-picks` | Nada. Node 18 o posterior solo para el contador de `cro` |
+| `paid-ads` | Nada para usar las guías. Para los cálculos en Python, ver [paid-ads](#paid-ads-anuncios-pagados) |
 | `ui-ux-pro-max` | Python 3 |
 | `antislop` | Python 3 para medir contraste. `antislop-pixel` necesita además su `requirements.txt`, Chromium de Playwright y ffmpeg |
 | `hallmark` | Node. Para revisar la página ya dibujada, `puppeteer-core` y Chrome |
@@ -253,6 +258,81 @@ Encajan en Feature, Bug fix y Refactoring. Son referencias: el agente las lee y 
 | `ecc-picks:click-path-audit` | Un botón no hace lo que promete | "Usa click-path-audit en la bandeja de correo" |
 
 El agente te pide permiso antes de tocar una base compartida, aplicar Terraform o escribir en un clúster que no sea local.
+
+### modern-web: la plataforma web actual
+
+| Skill | Cuándo | Ejemplo |
+|---|---|---|
+| `modern-web:modern-web-guidance` | Antes de escribir CSS o JavaScript para algo que el navegador ya resuelve | "Usa modern-web-guidance. Haz este menú con popover y anchor positioning" |
+| `modern-web:chrome-extensions` | Crear, depurar o publicar una extensión de Chrome | "Usa chrome-extensions. Una extensión que guarde la pestaña actual" |
+
+Las 217 guías están en el repositorio. No se instala nada desde npm y no se envía telemetría. Publicar en la Chrome Web Store pide tu permiso.
+
+### paid-ads: anuncios pagados
+
+Trabaja con los archivos que exportas de cada plataforma. No trae código que escriba en una cuenta de anuncios. Si conectas un servidor MCP que sí pueda escribir, el único freno es el texto de las skills, así que revisa cada cambio antes de aprobarlo.
+
+| Skill | Cuándo | Ejemplo |
+|---|---|---|
+| `paid-ads:ads` | Punto de entrada, reparte el trabajo | "Usa paid-ads:ads. Revisa mis exportaciones de este mes" |
+| `paid-ads:ads-setup` | Alta de cuenta, objetivos y límites de gasto | "Usa ads-setup para mi tienda" |
+| `paid-ads:ads-audit` | Auditar varias plataformas | "Usa ads-audit con estos CSV de Google y Meta" |
+| `paid-ads:ads-google` | Google Ads | "Usa ads-google con esta exportación" |
+| `paid-ads:ads-meta` | Facebook e Instagram | "Usa ads-meta. Las campañas gastan y no venden" |
+| `paid-ads:ads-youtube` | YouTube Ads | "Usa ads-youtube" |
+| `paid-ads:ads-linkedin` | LinkedIn Ads | "Usa ads-linkedin" |
+| `paid-ads:ads-tiktok` | TikTok Ads | "Usa ads-tiktok" |
+| `paid-ads:ads-microsoft` | Microsoft y Bing Ads | "Usa ads-microsoft" |
+| `paid-ads:ads-apple` | Apple Ads | "Usa ads-apple" |
+| `paid-ads:ads-amazon` | Amazon Ads | "Usa ads-amazon" |
+| `paid-ads:ads-reddit` | Reddit Ads | "Usa ads-reddit" |
+| `paid-ads:ads-pinterest` | Pinterest Ads | "Usa ads-pinterest" |
+| `paid-ads:ads-snapchat` | Snapchat Ads | "Usa ads-snapchat" |
+| `paid-ads:ads-x` | X Ads | "Usa ads-x" |
+| `paid-ads:ads-attribution` | Conversiones que no cuadran | "Usa ads-attribution. Meta y GA4 no coinciden" |
+| `paid-ads:ads-server-side-tracking` | API de conversiones y GTM de servidor | "Usa ads-server-side-tracking" |
+| `paid-ads:ads-math` | CPA, ROAS, MER y punto de equilibrio | "Usa ads-math. ¿Qué CPA aguanto con 40% de margen?" |
+| `paid-ads:ads-budget` | Repartir presupuesto y pujas | "Usa ads-budget con 2000 al mes" |
+| `paid-ads:ads-plan` | Estrategia y plan de medios | "Usa ads-plan para lanzar la app" |
+| `paid-ads:ads-test` | Diseñar y leer una prueba de anuncios | "Usa ads-test con dos ganchos" |
+| `paid-ads:ads-competitor` | Anuncios de la competencia | "Usa ads-competitor con estos dos competidores" |
+| `paid-ads:ads-dna` | Perfil de marca a partir de un sitio | "Usa ads-dna con mi sitio" |
+| `paid-ads:ads-create` | Conceptos, textos y briefs | "Usa ads-create. Cinco conceptos para Meta" |
+| `paid-ads:ads-creative` | Revisar creatividades y desgaste | "Usa ads-creative con este reporte" |
+| `paid-ads:ads-generate` | Imágenes de anuncios. Usa APIs de pago | "Usa ads-generate con este brief" |
+| `paid-ads:ads-photoshoot` | Variantes de foto de producto. Usa APIs de pago | "Usa ads-photoshoot con esta foto" |
+| `paid-ads:ads-landing` | Página a la que llega el anuncio | "Usa ads-landing con esta URL" |
+| `paid-ads:ads-launch` | Borrador de lanzamiento | "Usa ads-launch en borrador" |
+| `paid-ads:ads-optimize` | Borrador de cambios reversibles | "Usa ads-optimize en borrador" |
+| `paid-ads:ads-monitor` | Seguimiento semanal | "Usa ads-monitor con la corrida anterior" |
+| `paid-ads:ads-report` | Reporte para cliente | "Usa ads-report en PDF" |
+| `paid-ads:ads-research` | Actualizar fuentes vencidas | "Usa ads-research" |
+| `paid-ads:ads-validate` | Validar una corrida y sus archivos | "Usa ads-validate" |
+
+Para los cálculos en Python (3.11 a 3.13), pide: "Corre el setup de paid-ads". El comando es `python3.12 <carpeta del plugin>/scripts/manage_install.py --deps-only`. Instala paquetes y escribe en `~/.claude/skills/ads/`, fuera del plugin. No se ha probado desde esta copia. Muchas de sus fuentes vencen antes de marzo de 2027, así que conviene actualizar el plugin cada tres meses.
+
+### marketing-picks: marketing de un producto
+
+| Skill | Cuándo | Ejemplo |
+|---|---|---|
+| `marketing-picks:product-marketing` | Definir producto, público y posicionamiento. Hazlo primero | "Usa product-marketing y redacta el contexto a partir de este repo" |
+| `marketing-picks:customer-research` | Sacar conclusiones de reseñas, entrevistas o tickets | "Usa customer-research con estas 40 reseñas" |
+| `marketing-picks:competitor-profiling` | Ficha de un competidor con fuentes | "Usa competitor-profiling con estas dos URL" |
+| `marketing-picks:marketing-ideas` | No sabes qué probar para crecer | "Usa marketing-ideas. Cinco ideas sin presupuesto" |
+| `marketing-picks:copywriting` | Escribir una página de venta completa | "Usa marketing-picks:copywriting y escribe la portada" |
+| `marketing-picks:offers` | La oferta no se vende | "Usa offers y mejora la oferta de mi curso" |
+| `marketing-picks:pricing` | Precio, planes y paquetes | "Usa pricing. ¿Cobro por usuario o por uso?" |
+| `marketing-picks:launch` | Planear un lanzamiento | "Usa launch para la versión 2" |
+| `marketing-picks:cro` | Hay visitas y pocas conversiones | "Usa cro en la página de precios. Solo reporte" |
+| `marketing-picks:signup` | El registro pierde gente | "Usa signup. ¿Qué campos quito?" |
+| `marketing-picks:onboarding` | Los usuarios nuevos no vuelven | "Usa onboarding y rediseña la primera sesión" |
+| `marketing-picks:emails` | Secuencias de correo. Solo redacta | "Usa emails. Bienvenida de cinco correos" |
+| `marketing-picks:social` | Publicaciones orgánicas y calendario | "Usa social. Ideas para dos semanas, en borrador" |
+| `marketing-picks:analytics` | Qué eventos medir y cómo | "Usa analytics y define los eventos del registro" |
+| `marketing-picks:ab-testing` | Diseñar o leer una prueba A/B | "Usa ab-testing. ¿Ya puedo detener esta prueba?" |
+| `marketing-picks:churn-prevention` | Los clientes cancelan o fallan los cobros | "Usa churn-prevention en el flujo de cancelación" |
+
+Algunas nombran socios de pago o productos del autor. El agente debe decirte de quién son.
 
 ## Recetas
 

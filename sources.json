@@ -359,6 +359,224 @@
         "72 agents, commands, rules and hooks: they are a second workflow that competes with poteto-mode.",
         "The plugin is called ecc-picks so it does not collide with upstream's ecc plugin."
       ]
+    },
+    {
+      "name": "modern-web",
+      "repo": "GoogleChrome/modern-web-guidance",
+      "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+      "license": "Apache-2.0 AND CC-BY-4.0",
+      "author": "Google Chrome",
+      "description": "217 local guides to current HTML, CSS and browser APIs with support notes and fallbacks, plus a skill to build and publish Chrome extensions.",
+      "copy": [
+        {
+          "from": "skills/chrome-extensions",
+          "to": "skills/chrome-extensions"
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        }
+      ],
+      "guideLibrary": {
+        "from": "skills/modern-web-guidance/guides",
+        "readme": "README.md",
+        "to": "skills/modern-web-guidance/library"
+      },
+      "omitted": [
+        "skills/modern-web-guidance/SKILL.md is ours. Upstream's runs npx modern-web-guidance@latest on every task, unpinned and with usage telemetry on.",
+        "The npm CLI (search, retrieve, legacy-scan): its code is not in this repository. The guides it serves are copied here.",
+        "The guides under library/ are CC BY 4.0 and are modified: each npx lookup is now a link to the local file. See NOTICE.md.",
+        "The plugin is called modern-web so it does not collide with upstream's modern-web-guidance plugin."
+      ]
+    },
+    {
+      "name": "paid-ads",
+      "repo": "AgriciDaniel/claude-ads",
+      "commit": "c2b4bd3f2194a4d8de8b9f015d9806b0cb71f9e8",
+      "license": "MIT",
+      "author": "AgriciDaniel",
+      "description": "Paid advertising audits, budget math, attribution, creative and reports for Google, Meta and ten more platforms. Works from account exports. Optional Python setup.",
+      "copy": [
+        {
+          "from": "plugins/paid-ads/skills",
+          "to": "skills",
+          "exclude": [
+            "ads/agents"
+          ]
+        },
+        {
+          "from": "plugins/paid-ads/agents",
+          "to": "agents"
+        },
+        {
+          "from": "plugins/paid-ads/scripts",
+          "to": "scripts"
+        },
+        {
+          "from": "plugins/paid-ads/claude_ads_core",
+          "to": "claude_ads_core"
+        },
+        {
+          "from": "plugins/paid-ads/control-plane",
+          "to": "control-plane"
+        },
+        {
+          "from": "plugins/paid-ads/requirements.lock",
+          "to": "requirements.lock"
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        },
+        {
+          "from": "THIRD_PARTY_NOTICES.md",
+          "to": "THIRD_PARTY_NOTICES.md"
+        }
+      ],
+      "omitted": [
+        "mods/claude-ads-cockpit: optional interface with its own hooks. The skills work without it.",
+        "install.sh and install.ps1: from this layout install.sh would clone upstream's unpinned HEAD. Run scripts/manage_install.py --deps-only instead.",
+        "skills/ads/agents/openai.yaml: metadata for Codex.",
+        "plugins/paid-ads/README.md: install steps for the upstream marketplace."
+      ]
+    },
+    {
+      "name": "marketing-picks",
+      "repo": "coreyhaines31/marketingskills",
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "license": "MIT",
+      "author": "Corey Haines",
+      "description": "Marketing for a product: positioning, customer research, sales copy, conversion, pricing, launch, email, social, analytics and A/B tests. 16 skills picked from marketingskills.",
+      "copy": [
+        {
+          "from": "skills/product-marketing",
+          "to": "skills/product-marketing",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/customer-research",
+          "to": "skills/customer-research",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/competitor-profiling",
+          "to": "skills/competitor-profiling",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/marketing-ideas",
+          "to": "skills/marketing-ideas",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/copywriting",
+          "to": "skills/copywriting",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/offers",
+          "to": "skills/offers",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/pricing",
+          "to": "skills/pricing",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/launch",
+          "to": "skills/launch",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/cro",
+          "to": "skills/cro",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/signup",
+          "to": "skills/signup",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/onboarding",
+          "to": "skills/onboarding",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/emails",
+          "to": "skills/emails",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/social",
+          "to": "skills/social",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/analytics",
+          "to": "skills/analytics",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/ab-testing",
+          "to": "skills/ab-testing",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "skills/churn-prevention",
+          "to": "skills/churn-prevention",
+          "exclude": [
+            "evals"
+          ]
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        }
+      ],
+      "omitted": [
+        "seo-audit, ai-seo, schema, programmatic-seo, site-architecture, competitors, content-strategy, link-building: the seo plugin covers them, and seo-audit has the same name.",
+        "copy-editing, marketing-council: antislop, taste-copywriting and pstack's arena cover them.",
+        "ads, ad-creative, conversion-tracking, attribution: paid-ads covers paid media.",
+        "cold-email, prospecting, sms: bulk outreach that handles other people's contact data.",
+        "marketing-loops: schedules unattended jobs. reverse-engineer-marketing: its script queries many external services.",
+        "The other 18 skills: niche channels or work the 16 already cover.",
+        "tools (CLIs, integration guides, partner registry): each needs its own account or key, and some send email.",
+        "AGENTS.md and CLAUDE.md: they tell the agent to fetch VERSIONS.md from the internet every session.",
+        "evals: upstream test prompts.",
+        "Some skills name paid partners (marked with a diamond) or the maintainer's own products. Upstream's text is unchanged."
+      ]
     }
   ],
   "own": [
