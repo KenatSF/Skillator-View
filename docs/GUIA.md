@@ -51,7 +51,7 @@ Cada plugin activo añade sus descripciones a todas tus sesiones. Instala por ti
 |---|---|
 | `emil`, `taste-copywriting`, `design-md`, `ecc-picks`, `modern-web`, `skillator` | Nada |
 | `marketing-picks` | Nada. Node 18 o posterior solo para el contador de `cro` |
-| `paid-ads` | Nada para usar las guías. Para los cálculos en Python, ver [paid-ads](#paid-ads-anuncios-pagados) |
+| `paid-ads` | Nada para las guías y los cálculos (Python 3.11 o posterior). Para leer páginas, generar imágenes o hacer PDF, ver [paid-ads](#paid-ads-anuncios-pagados) |
 | `ui-ux-pro-max` | Python 3 |
 | `antislop` | Python 3 para medir contraste. `antislop-pixel` necesita además su `requirements.txt`, Chromium de Playwright y ffmpeg |
 | `hallmark` | Node. Para revisar la página ya dibujada, `puppeteer-core` y Chrome |
@@ -309,7 +309,13 @@ Trabaja con los archivos que exportas de cada plataforma. No trae código que es
 | `paid-ads:ads-research` | Actualizar fuentes vencidas | "Usa ads-research" |
 | `paid-ads:ads-validate` | Validar una corrida y sus archivos | "Usa ads-validate" |
 
-Para los cálculos en Python (3.11 a 3.13), pide: "Corre el setup de paid-ads". El comando es `python3.12 <carpeta del plugin>/scripts/manage_install.py --deps-only`. Instala paquetes y escribe en `~/.claude/skills/ads/`, fuera del plugin. No se ha probado desde esta copia. Muchas de sus fuentes vencen antes de marzo de 2027, así que conviene actualizar el plugin cada tres meses.
+Los cálculos y diagnósticos corren sin instalar nada: `PYTHONPATH=<carpeta del plugin> python3 -m claude_ads_core`.
+
+Para leer páginas, capturar landings, hacer PDF o generar imágenes hace falta el setup, con Python 3.11 a 3.13. No pidas solo "corre el setup", porque `ads-setup` nombra un `install.sh` que no viene aquí. Pide: "Corre `scripts/manage_install.py --deps-only` del plugin paid-ads con python3.12. No uses install.sh". Instala paquetes y escribe en `~/.claude/skills/ads/`, fuera del plugin. No se ha probado desde esta copia.
+
+- La captura de landings necesita además Chromium: `playwright install chromium`.
+- `ads-generate` y `ads-photoshoot` piden tu clave del proveedor. El setup solo cubre Stability y Atlas. Gemini, OpenAI y Replicate piden paquetes que no vienen.
+- Muchas de sus fuentes vencen antes de marzo de 2027, así que conviene actualizar el plugin cada tres meses.
 
 ### marketing-picks: marketing de un producto
 

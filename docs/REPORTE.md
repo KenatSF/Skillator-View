@@ -113,7 +113,7 @@ Revisión del 24 de diciembre de 2026. Los tres se leyeron sin ejecutar su códi
 
 - No se encontró código que escriba en una cuenta de anuncios. Con un servidor MCP que sí escriba, el freno es solo texto.
 - `ads-generate` y `ads-photoshoot` llaman APIs de imagen de pago y el código no pone tope de gasto.
-- Se dejaron fuera la interfaz opcional con hooks y los instaladores.
+- Se dejaron fuera la interfaz opcional con hooks y los scripts `install.sh` e `install.ps1`. El instalador en Python sí viene, porque es el setup. No corre solo, y sin `--deps-only` instalaría skills y agentes en `~/.claude`.
 
 ### coreyhaines31/marketingskills
 

@@ -31,7 +31,7 @@ Match the task to one row. Load the lead, and load the second skill only when it
 | See how good products solve a UI question | `emil:ui-research` | |
 | Swift code | `emil:write-swift` | |
 | Buttons, errors and labels | `taste-copywriting:taste-copywriting` | `antislop:antislop-copywriting` for an audit |
-| The argument of a sales, landing or pricing page | `marketing-picks:copywriting` | `antislop:antislop-copywriting` for an audit |
+| The argument of a sales, landing or pricing page | `marketing-picks:copywriting`, or `taste-copywriting:taste-copywriting` when it is not installed | `antislop:antislop-copywriting` for an audit |
 | Choose or build with a browser feature and its fallback | `modern-web:modern-web-guidance` | |
 | Build, debug or publish a Chrome extension | `modern-web:chrome-extensions` | `modern-web:modern-web-guidance` for its web UI |
 | Define product, audience and positioning | `marketing-picks:product-marketing` | `marketing-picks:customer-research` when there are reviews, interviews or tickets |
@@ -84,8 +84,8 @@ Keep pstack's own skill for these: **unslop** for prose and replies, **technical
 4. When you open a `SKILL.md` by path, nobody fills in its placeholders. Replace `${CLAUDE_PLUGIN_ROOT}` with the plugin folder, and `${CLAUDE_SKILL_DIR}`, `<skill-base-dir>`, `<skill-dir>` or `SKILL_DIR` with the folder that holds that `SKILL.md`.
 5. `ecc-picks` skills end with a Related section that names skills and agents this collection leaves out. Ignore the ones you do not have.
 6. If the plugin is not installed, say so in one line, give the command `/plugin install <plugin>@skillator-view`, and go on without it.
-7. `marketing-picks` skills name sibling skills and `tools/` pages that this collection leaves out. Ignore the siblings you do not have and do not open links to `tools/` on GitHub: they are outside the pinned commit. When a skill names a partner or the author's own product, say whose it is and give an alternative.
-8. In `paid-ads`, paths such as `scripts/…`, `skills/ads/…` and `control-plane/…` are relative to the plugin folder. Its setup skill names `install.sh`, which is not copied. Do not download it. The setup command is `python3.12 <plugin folder>/scripts/manage_install.py --deps-only`, run only with the user's yes.
+7. `marketing-picks` skills name sibling skills and `tools/` pages that this collection leaves out. Ignore the siblings you do not have, and treat any `seo-audit` file they cite as missing: it is upstream's, not `seo:seo-audit`. Do not open links to `tools/` or to `coreyhaines31/marketingskills` on GitHub: they are outside the pinned commit. When a skill names a partner or the author's own product, say whose it is and give an alternative.
+8. In `paid-ads`, paths such as `scripts/…`, `skills/ads/…` and `control-plane/…` are relative to the plugin folder. The math and diagnostics need no setup: `PYTHONPATH=<plugin folder> python3 -m claude_ads_core`. Page fetch, landing capture, image generation and PDF do. `ads-setup` names `install.sh`, which is not copied: do not download it, and ignore the scripts' `pip install` hints. The setup command is `python3.12 <plugin folder>/scripts/manage_install.py --deps-only`, run only with the user's yes and never without `--deps-only`.
 
 ## Brief a subagent
 
