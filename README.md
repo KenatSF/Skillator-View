@@ -12,6 +12,9 @@ Skills para agentes extraídas de repositorios públicos, listas para usarse jun
 /plugin install skillator@skillator-view
 /plugin install emil@skillator-view
 /plugin install impeccable@skillator-view
+/plugin install modern-web@skillator-view
+/plugin install paid-ads@skillator-view
+/plugin install marketing-picks@skillator-view
 ```
 
 `skillator` es el enrutador y conviene instalarlo siempre. Del resto, instala solo lo que uses. La [guía](docs/GUIA.md#qué-instalar) propone combinaciones.
