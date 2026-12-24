@@ -12,6 +12,7 @@
     "tools (CLIs, integration guides, partner registry): each needs its own account or key, and some send email.",
     "AGENTS.md and CLAUDE.md: they tell the agent to fetch VERSIONS.md from the internet every session.",
     "evals: upstream test prompts.",
-    "Some skills name paid partners (marked with a diamond) or the maintainer's own products. Upstream's text is unchanged."
+    "Some skills name paid partners (marked with a diamond) or the maintainer's own products. Upstream's text is unchanged.",
+    "Modified: two links in social/references/listening.md pointed into tools/. scripts/sync.mjs keeps their text and drops the link."
   ]
 }

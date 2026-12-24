@@ -97,6 +97,21 @@ function buildGuideLibrary(repo, out, { from, readme, to }) {
   writeFileSync(join(library, "index.md"), `# Index\n\n${rows.join("\n")}\n`);
 }
 
+// Turns relative links to files the plugin does not carry into their plain label.
+function unlink(out, files) {
+  for (const file of files) {
+    const path = join(out, file);
+    let removed = 0;
+    const text = readFileSync(path, "utf8").replace(/\[([^\]]*)\]\(([^)\s#:]+)(?:#[^)]*)?\)/g, (link, label, target) => {
+      if (existsSync(join(dirname(path), target))) return link;
+      removed += 1;
+      return label;
+    });
+    if (!removed) throw new Error(`${file} has no broken link left: drop it from unlink in sources.json`);
+    writeFileSync(path, text);
+  }
+}
+
 function manifests(plugin, out) {
   const base = {
     name: plugin.name,
@@ -118,6 +133,7 @@ for (const plugin of sources.plugins) {
   for (const { from, to, exclude } of plugin.copy) copy(join(repo, from), join(out, to), exclude);
   if (plugin.designMd) buildDesignLibrary(repo, out, plugin.designMd);
   if (plugin.guideLibrary) buildGuideLibrary(repo, out, plugin.guideLibrary);
+  if (plugin.unlink) unlink(out, plugin.unlink);
   writeJSON(join(out, "UPSTREAM.json"), {
     repository: `https://github.com/${plugin.repo}`,
     commit: plugin.commit,
