@@ -4,7 +4,7 @@
 //   node scripts/sync.mjs --latest [plugin...]  move the pin to upstream HEAD, then rebuild
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, relative, sep } from "node:path";
+import { basename, dirname, join, posix, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -71,6 +71,47 @@ function buildDesignLibrary(repo, out, { from, readme, to }) {
   writeFileSync(join(library, "index.md"), `# Index\n\n${rows.join("\n")}\n`);
 }
 
+// Copies guides and turns each "npx ... retrieve <id>" lookup into a link to the local file, so no guide asks the agent to run a package.
+function buildGuideLibrary(repo, out, { from, readme, to }) {
+  const source = join(repo, from);
+  const library = join(out, to);
+  rmSync(library, { recursive: true, force: true });
+  const guides = readdirSync(source, { recursive: true }).map((f) => f.split(sep).join("/")).filter((f) => f.endsWith(".md")).sort();
+  const byId = new Map(guides.map((guide) => [basename(guide, ".md"), guide]));
+  if (byId.size !== guides.length) throw new Error(`two guides share a file name under ${from}`);
+  const blurbs = new Map(
+    [...readFileSync(join(repo, readme), "utf8").matchAll(/^- \*\*\[([^\]]+)\]\([^)\s]+\/guides\/[^)\s]+\.md\)\*\*: (.+)$/gm)].map((m) => [m[1], m[2]]),
+  );
+  const rows = guides.map((guide) => {
+    const text = readFileSync(join(source, guide), "utf8").replace(/`npx -y modern-web-guidance@latest retrieve "([a-z0-9-]+)"`/g, (_, id) => {
+      const target = byId.get(id);
+      if (!target) throw new Error(`${guide} points to the unknown guide ${id}`);
+      return `[${id}.md](${posix.relative(posix.dirname(guide), target)})`;
+    });
+    if (/npx[^\n]*modern-web-guidance/.test(text)) throw new Error(`${guide} still asks to run the upstream package`);
+    mkdirSync(dirname(join(library, guide)), { recursive: true });
+    writeFileSync(join(library, guide), text);
+    const id = basename(guide, ".md");
+    return `- [${id}](${guide}): ${blurbs.get(id) ?? text.match(/^# (.+)$/m)?.[1] ?? id}`;
+  });
+  writeFileSync(join(library, "index.md"), `# Index\n\n${rows.join("\n")}\n`);
+}
+
+// Turns relative links to files the plugin does not carry into their plain label.
+function unlink(out, files) {
+  for (const file of files) {
+    const path = join(out, file);
+    let removed = 0;
+    const text = readFileSync(path, "utf8").replace(/\[([^\]]*)\]\(([^)\s#:]+)(?:#[^)]*)?\)/g, (link, label, target) => {
+      if (existsSync(join(dirname(path), target))) return link;
+      removed += 1;
+      return label;
+    });
+    if (!removed) throw new Error(`${file} has no broken link left: drop it from unlink in sources.json`);
+    writeFileSync(path, text);
+  }
+}
+
 function manifests(plugin, out) {
   const base = {
     name: plugin.name,
@@ -91,6 +132,8 @@ for (const plugin of sources.plugins) {
   const out = join(ROOT, "plugins", plugin.name);
   for (const { from, to, exclude } of plugin.copy) copy(join(repo, from), join(out, to), exclude);
   if (plugin.designMd) buildDesignLibrary(repo, out, plugin.designMd);
+  if (plugin.guideLibrary) buildGuideLibrary(repo, out, plugin.guideLibrary);
+  if (plugin.unlink) unlink(out, plugin.unlink);
   writeJSON(join(out, "UPSTREAM.json"), {
     repository: `https://github.com/${plugin.repo}`,
     commit: plugin.commit,

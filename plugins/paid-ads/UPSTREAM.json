@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/AgriciDaniel/claude-ads",
+  "commit": "c2b4bd3f2194a4d8de8b9f015d9806b0cb71f9e8",
+  "license": "MIT",
+  "omitted": [
+    "mods/claude-ads-cockpit: optional interface with its own hooks. The skills work without it.",
+    "install.sh and install.ps1: from this layout install.sh would clone upstream's unpinned HEAD. Run scripts/manage_install.py --deps-only instead.",
+    "skills/ads/agents/openai.yaml: metadata for Codex.",
+    "plugins/paid-ads/README.md: install steps for the upstream marketplace."
+  ]
+}

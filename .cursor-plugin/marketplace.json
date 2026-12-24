@@ -71,6 +71,21 @@
       "name": "ecc-picks",
       "source": "plugins/ecc-picks",
       "description": "Backend, infrastructure, security and testing references: databases, APIs, Kubernetes, Terraform, OWASP and Playwright. 13 skills picked from ECC."
+    },
+    {
+      "name": "modern-web",
+      "source": "plugins/modern-web",
+      "description": "217 local guides to current HTML, CSS and browser APIs with support notes and fallbacks, plus a skill to build and publish Chrome extensions."
+    },
+    {
+      "name": "paid-ads",
+      "source": "plugins/paid-ads",
+      "description": "Paid advertising audits, budget math, attribution, creative and reports for Google, Meta and ten more platforms. Works from account exports. Optional Python setup."
+    },
+    {
+      "name": "marketing-picks",
+      "source": "plugins/marketing-picks",
+      "description": "Marketing for a product: positioning, customer research, sales copy, conversion, pricing, launch, email, social, analytics and A/B tests. 16 skills picked from marketingskills."
     }
   ]
 }

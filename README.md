@@ -1,6 +1,6 @@
 # Skillator-View
 
-Skills para agentes extraídas de repositorios públicos, listas para usarse junto a pstack y su `poteto-mode`. Son 76 skills en 13 plugins, para Claude Code y para Cursor.
+Skills para agentes extraídas de repositorios públicos, listas para usarse junto a pstack y su `poteto-mode`. Son 128 skills en 16 plugins, para Claude Code y para Cursor.
 
 - [Guía de uso](docs/GUIA.md): cuándo usar cada skill y qué escribir.
 - [Reporte](docs/REPORTE.md): qué tan útil es cada repositorio revisado y qué se tomó de él.
@@ -12,12 +12,6 @@ Skills para agentes extraídas de repositorios públicos, listas para usarse jun
 /plugin install skillator@skillator-view
 /plugin install emil@skillator-view
 /plugin install impeccable@skillator-view
-```
-
-Mientras `main` no tenga estos archivos, agrega el marketplace por rama:
-
-```
-/plugin marketplace add https://github.com/KenatSF/Skillator-View.git#claude/dazzling-knuth-0rzgzc
 ```
 
 `skillator` es el enrutador y conviene instalarlo siempre. Del resto, instala solo lo que uses. La [guía](docs/GUIA.md#qué-instalar) propone combinaciones.
@@ -52,4 +46,4 @@ El primer comando trae la última versión de un plugin. El segundo revisa manif
 
 ## Licencias
 
-Cada plugin conserva la licencia de su autor en `LICENSE` y su origen en `UPSTREAM.json`. Todos son MIT, salvo `impeccable`, que es Apache-2.0, y los prompts de `seo-flow`, que son CC BY 4.0. `skillator`, `k6` y el `SKILL.md` de `design-md` se escribieron para este repositorio.
+Cada plugin conserva la licencia de su autor en `LICENSE` y su origen en `UPSTREAM.json`. Todos son MIT, salvo `impeccable`, que es Apache-2.0, los prompts de `seo-flow`, que son CC BY 4.0, y `modern-web`, que es Apache-2.0 con guías CC BY 4.0 (ver su `NOTICE.md`). `skillator`, `k6` y los `SKILL.md` de `design-md` y `modern-web-guidance` se escribieron para este repositorio.
