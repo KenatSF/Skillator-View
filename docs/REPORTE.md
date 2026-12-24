@@ -1,6 +1,6 @@
 # Reporte de utilidad
 
-Revisión del 22 de diciembre de 2026 de los 13 repositorios de la carpeta Skills.
+Revisión del 22 de diciembre de 2026 de los 13 repositorios de la carpeta Skills, más tres agregados el 24 de diciembre.
 
 ## Resumen
 
@@ -97,7 +97,7 @@ Si solo vas a usar tres, usa `emil`, `impeccable` y `antislop`.
 
 ## Tres repositorios agregados
 
-Revisión del 24 de diciembre de 2026. Los tres se leyeron sin ejecutar su código.
+Revisión del 24 de diciembre de 2026. La lectura inicial fue sin ejecutar su código; las pruebas vinieron después.
 
 ### GoogleChrome/modern-web-guidance
 
@@ -109,7 +109,7 @@ Revisión del 24 de diciembre de 2026. Los tres se leyeron sin ejecutar su códi
 
 ### AgriciDaniel/claude-ads
 
-**Flujo.** `ads` recibe el pedido y lo pasa a una skill. Alta del cliente, lectura de tus exportaciones, diagnóstico con Python, un subagente por plataforma, calificación (solo Google y Meta) y reporte. Los cambios salen como borrador.
+**Flujo.** `ads` recibe el pedido y lo pasa a una skill. Alta del cliente, lectura de tus exportaciones, diagnóstico con Python, un subagente por plataforma, calificación (solo Google y Meta) y reporte. Los cambios salen como borrador. `ads-launch` y `ads-optimize` también describen cómo aplicarlos con tu aprobación, si conectas una herramienta que pueda escribir en la cuenta.
 
 - No se encontró código que escriba en una cuenta de anuncios. Con un servidor MCP que sí escriba, el freno es solo texto.
 - `ads-generate` y `ads-photoshoot` llaman APIs de imagen de pago y el código no pone tope de gasto.
@@ -123,7 +123,13 @@ Revisión del 24 de diciembre de 2026. Los tres se leyeron sin ejecutar su códi
 - Se dejaron fuera sus 71 programas de línea de comandos y `AGENTS.md`, que pide consultar versiones en internet en cada sesión.
 - Algunas skills nombran socios que pagan y productos del autor. El texto se dejó igual.
 
-Las 16 skills, las 34 de `paid-ads` y las 2 de `modern-web` se comprobaron con `scripts/validate.mjs`. No se ha corrido el setup de `paid-ads` ni se han instalado en Cursor.
+Qué se probó de estos tres, en Linux con Claude Code:
+
+- Las 52 skills cargan junto a pstack y a los demás plugins.
+- `poteto-mode` con `skillator` eligió `ads-math`, `modern-web-guidance` y `cro` para tres pedidos y los completó.
+- Los cálculos de `paid-ads` corren sin instalar nada. Su setup funciona con Python 3.11, 3.12 y 3.13, y después genera PDF.
+
+Sin probar: Cursor, la captura de una landing real, las APIs de imagen de pago y cada skill una por una.
 
 ## Qué se probó
 
@@ -131,7 +137,7 @@ Todo se probó en Linux con Claude Code y tu fork de pstack instalado.
 
 | Prueba | Resultado |
 |---|---|
-| Instalar los 13 plugins junto a pstack | Las 76 skills cargan sin errores ni nombres repetidos |
+| Instalar los 16 plugins junto a pstack | Las 128 skills cargan sin errores ni nombres repetidos |
 | Validador de `cursor_plugins` con los manifiestos de Cursor y de Claude | Pasa |
 | `poteto-mode` con `skillator` | Eligió `emil:interrupt-ui` y corrigió el error, con comprobación en el navegador |
 | `poteto-mode` sin nombrar ninguna skill | Encontró `emil:interrupt-ui` por su cuenta |

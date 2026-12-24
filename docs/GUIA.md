@@ -311,9 +311,10 @@ Trabaja con los archivos que exportas de cada plataforma. No trae código que es
 
 Los cálculos y diagnósticos corren sin instalar nada: `PYTHONPATH=<carpeta del plugin> python3 -m claude_ads_core`.
 
-Para leer páginas, capturar landings, hacer PDF o generar imágenes hace falta el setup, con Python 3.11 a 3.13. No pidas solo "corre el setup", porque `ads-setup` nombra un `install.sh` que no viene aquí. Pide: "Corre `scripts/manage_install.py --deps-only` del plugin paid-ads con python3.12. No uses install.sh". Instala paquetes y escribe en `~/.claude/skills/ads/`, fuera del plugin. No se ha probado desde esta copia.
+Para leer páginas, capturar landings, hacer PDF o generar imágenes hace falta el setup, con Python 3.11 a 3.13. No pidas solo "corre el setup", porque `ads-setup` nombra un `install.sh` que no viene aquí. Pide: "Corre `scripts/manage_install.py --deps-only` del plugin paid-ads con Python 3.11, 3.12 o 3.13. No uses install.sh". Instala paquetes y escribe en `~/.claude/skills/ads/`, fuera del plugin. Se probó en Linux con las tres versiones. Para quitarlo, corre el mismo script con `--uninstall`.
 
-- La captura de landings necesita además Chromium: `playwright install chromium`.
+- Los paquetes quedan en `~/.claude/skills/ads/.venv`, no en el Python del sistema. Los scripts se corren con `~/.claude/skills/ads/.venv/bin/python`. `skillator` se lo indica al agente.
+- La captura de landings necesita además Chromium: `~/.claude/skills/ads/.venv/bin/playwright install chromium`. Si instalas Chromium con otro Playwright, puede quedar una versión que el plugin no encuentra.
 - `ads-generate` y `ads-photoshoot` piden tu clave del proveedor. El setup solo cubre Stability y Atlas. Gemini, OpenAI y Replicate piden paquetes que no vienen.
 - Muchas de sus fuentes vencen antes de marzo de 2027, así que conviene actualizar el plugin cada tres meses.
 
