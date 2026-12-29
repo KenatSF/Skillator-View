@@ -14,26 +14,26 @@ Los ejemplos usan la sintaxis de Claude Code. En Cursor escribe `/poteto-mode` e
 
 ## Quiero...
 
-Busca tu caso, instala el plugin si te falta y copia el pedido. Si no está aquí, escribe "Usa skillator" y describe lo que quieres.
+Busca tu caso, [instala el plugin](#qué-instalar) si te falta, haz lo que diga "Antes" y copia el pedido. Si no está aquí, escribe "Usa skillator" y describe lo que quieres.
 
-| Quiero | Plugin | Escribe |
-|---|---|---|
-| Mejorar una pantalla que ya existe | `impeccable` | "Usa impeccable para pulir la página de precios" |
-| Crear una landing desde cero | `hallmark` | "Usa hallmark. Landing para una app de facturas. Adelante, sin preguntas" |
-| Darle a mi proyecto el estilo de un sitio conocido | `design-md` | "Usa design-md. Quiero algo cercano a Linear" |
-| Que no parezca hecho por IA | `antislop` | "Usa antislop en modo after con la portada" |
-| Agregar una animación | `emil` | "Usa emil:animate. Anima la entrada del menú" |
-| Escribir botones y mensajes de error | `taste-copywriting` | "Usa taste-copywriting y reescribe los mensajes de error" |
-| Escribir una página de venta | `marketing-picks` | "Usa marketing-picks:copywriting y escribe la portada" |
-| Convertir más visitas | `marketing-picks` | "Usa cro en la página de precios. Solo reporte" |
-| Aparecer mejor en Google | `seo` | "Usa seo:seo-page con example.com/precios" |
-| Revisar mis anuncios | `paid-ads` | "Usa ads-audit con estos CSV de Google y Meta" |
-| Saber qué se dice hoy de un tema | `last30days` | "Usa last30days sobre Bun en producción" |
-| Acelerar una consulta a la base de datos | `ecc-picks` | "Usa postgres-patterns. Esta consulta tarda 4 segundos" |
-| Revisar la seguridad de mi código | `ecc-picks` | "Usa ecc-picks:security-review en el endpoint de subida" |
-| Saber cuánta carga aguanta mi API | `k6` | "Usa k6. ¿Aguanta /api/items 200 peticiones por segundo en staging?" |
-| Hacer una extensión de Chrome | `modern-web` | "Usa chrome-extensions. Una extensión que guarde la pestaña actual" |
-| Entender una app sin tener su código | `rea` | "Usa rea y dime qué endpoints llama nuestra app en ./dist" |
+| Quiero | Plugin | Antes, una sola vez | Escribe |
+|---|---|---|---|
+| Mejorar una pantalla que ya existe | `impeccable` | Internet la primera vez | "Usa impeccable para pulir la página de precios" |
+| Crear una landing desde cero | `hallmark` | Node | "Usa hallmark. Landing para una app de facturas. Adelante, sin preguntas" |
+| Darle a mi proyecto el estilo de un sitio conocido | `design-md` | Nada | "Usa design-md. Quiero algo cercano a Linear" |
+| Que no parezca hecho por IA | `antislop` | Python 3, si quieres medir contraste | "Usa antislop en modo after con la portada" y luego aprueba los números que quieras corregir |
+| Agregar una animación | `emil` | Nada | "Usa emil:animate. Anima la entrada del menú" |
+| Escribir botones y mensajes de error | `taste-copywriting` | Nada | "Usa taste-copywriting y reescribe los mensajes de error" |
+| Escribir una página de venta | `marketing-picks` | Nada | "Usa marketing-picks:copywriting y escribe la portada" |
+| Convertir más visitas | `marketing-picks` | Nada | "Usa marketing-picks:cro en la página de precios. Solo reporte" |
+| Aparecer mejor en Google | `seo` | Python 3.11 a 3.14. Pide: "Corre el setup de seo:seo" | "Usa seo:seo-page con example.com/precios" |
+| Revisar mis anuncios | `paid-ads` | Nada | "Usa paid-ads:ads-audit con estos CSV de Google y Meta" |
+| Saber qué se dice hoy de un tema | `last30days` | Python 3.12 o posterior. Envía `/last30days:last30days` solo, para elegir las fuentes | "Usa last30days sobre Bun en producción" |
+| Acelerar una consulta a la base de datos | `ecc-picks` | Nada | "Usa ecc-picks:postgres-patterns. Esta consulta tarda 4 segundos" |
+| Revisar la seguridad de mi código | `ecc-picks` | Nada | "Usa ecc-picks:security-review en el endpoint de subida" |
+| Saber cuánta carga aguanta mi API | `k6` | [Instala k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) | "Usa k6. ¿Aguanta /api/items 200 peticiones por segundo en staging?" |
+| Hacer una extensión de Chrome | `modern-web` | Nada | "Usa modern-web:chrome-extensions. Una extensión que guarde la pestaña actual" |
+| Entender una app sin tener su código | `rea` | Node | "Usa rea:reverse-engineer-anything y dime qué endpoints llama nuestra app en ./dist" |
 
 ## Cómo escribir el pedido
 
@@ -46,7 +46,7 @@ Un buen pedido dice qué skill usar, sobre qué trabajar y dónde parar:
 - **El comando con `/` va al principio del mensaje.** Así se ejecuta directamente. A mitad de una frase solo cuenta como permiso para que el agente lo use, y puede que no lo haga.
 - **Un comando por mensaje.** Si necesitas dos, envía el segundo cuando termine el primero.
 - **Algunos comandos solo los inicias tú.** Es el caso de `/pstack:poteto-mode` y de [cinco de `emil`](#emil-movimiento-y-detalle). Si le pides al agente que los abra por ti, puede quedar bloqueado.
-- **Las demás skills se piden con palabras.** "Usa emil:animate" basta. También puedes escribir `/emil:animate` al principio.
+- **Las demás skills se piden con palabras.** Escribe el plugin y la skill, como en "Usa emil:animate". Un nombre suelto, como "launch", puede leerse como una palabra normal. Si la skill se llama igual que su plugin, basta un nombre: "Usa impeccable". También puedes escribir `/emil:animate` al principio.
 - **Di "solo reporte"** si no quieres cambios todavía.
 
 `poteto-mode` es opcional. Conviene para cambios de código que quieras verificados. Para una duda rápida, escribe el pedido sin él.
@@ -250,11 +250,11 @@ Carga siempre `antislop:antislop` junto con la específica.
 | Skill | Cuándo | Ejemplo |
 |---|---|---|
 | `antislop:antislop` | Reglas base y revisión final | "Usa antislop en modo after. Dime si esta página parece hecha por IA" |
-| `antislop:antislop-ui` | Color, componentes y composición | "Usa antislop y antislop-ui al construir este panel" |
-| `antislop:antislop-human` | Contraste, teclado, foco y estados | "Usa antislop-human y corrige la accesibilidad del formulario" |
-| `antislop:antislop-layoutmobile` | Paso de teléfono a escritorio | "Usa antislop-layoutmobile. La tabla se desborda en móvil" |
-| `antislop:antislop-copywriting` | Revisar titulares y textos | "Usa antislop-copywriting y revisa la portada" |
-| `antislop:antislop-pixel` | Copiar una captura o página 1:1 | "Usa antislop-pixel con esta captura y dame el design.md" |
+| `antislop:antislop-ui` | Color, componentes y composición | "Usa antislop y antislop:antislop-ui al construir este panel" |
+| `antislop:antislop-human` | Contraste, teclado, foco y estados | "Usa antislop:antislop-human y corrige la accesibilidad del formulario" |
+| `antislop:antislop-layoutmobile` | Paso de teléfono a escritorio | "Usa antislop:antislop-layoutmobile. La tabla se desborda en móvil" |
+| `antislop:antislop-copywriting` | Revisar titulares y textos | "Usa antislop:antislop-copywriting y revisa la portada" |
+| `antislop:antislop-pixel` | Copiar una captura o página 1:1 | "Usa antislop:antislop-pixel con esta captura y dame el design.md" |
 
 `antislop-pixel` con un video o un enlace puede tardar más de 20 minutos y gastar mucha cuota. Con una captura es más rápido. En el playbook Visual parity, úsalo para capturar y comparar, sin tocar la referencia.
 
@@ -320,7 +320,7 @@ Encaja en Investigation. Si no diste permiso para leer cookies, el agente trabaj
 
 | Skill | Cuándo | Ejemplo |
 |---|---|---|
-| `rea:reverse-engineer-anything` | No tienes el código fuente | "Usa rea y dime qué endpoints llama nuestra app Electron en ./dist" |
+| `rea:reverse-engineer-anything` | No tienes el código fuente | "Usa rea:reverse-engineer-anything y dime qué endpoints llama nuestra app Electron en ./dist" |
 
 Si tienes el código, usa `how` de pstack.
 
@@ -338,19 +338,19 @@ Encajan en Feature, Bug fix y Refactoring. Son referencias: el agente las lee y 
 
 | Skill | Cuándo | Ejemplo |
 |---|---|---|
-| `ecc-picks:database-migrations` | Cambiar un esquema sin caídas | "Usa database-migrations. Renombra username a display_name sin downtime" |
-| `ecc-picks:postgres-patterns` | Índices, tipos y consultas lentas | "Usa postgres-patterns. Esta consulta tarda 4 segundos" |
-| `ecc-picks:redis-patterns` | Caché, bloqueos y límites de uso | "Usa redis-patterns y agrega caché al catálogo" |
-| `ecc-picks:api-design` | Diseñar o revisar una API REST | "Usa api-design y define los endpoints de pedidos" |
-| `ecc-picks:contract-first` | Frontend y backend avanzan a la vez | "Usa contract-first. Escribe primero el OpenAPI de facturas" |
-| `ecc-picks:deployment-patterns` | CI/CD, salud del servicio y vuelta atrás | "Usa deployment-patterns y agrega rollback al pipeline" |
-| `ecc-picks:kubernetes-patterns` | Manifiestos y fallos en el clúster | "Usa kubernetes-patterns. El pod se reinicia sin parar" |
-| `ecc-picks:terraform-patterns` | Módulos, estado y plan seguro | "Usa terraform-patterns y separa staging de producción" |
+| `ecc-picks:database-migrations` | Cambiar un esquema sin caídas | "Usa ecc-picks:database-migrations. Renombra username a display_name sin downtime" |
+| `ecc-picks:postgres-patterns` | Índices, tipos y consultas lentas | "Usa ecc-picks:postgres-patterns. Esta consulta tarda 4 segundos" |
+| `ecc-picks:redis-patterns` | Caché, bloqueos y límites de uso | "Usa ecc-picks:redis-patterns y agrega caché al catálogo" |
+| `ecc-picks:api-design` | Diseñar o revisar una API REST | "Usa ecc-picks:api-design y define los endpoints de pedidos" |
+| `ecc-picks:contract-first` | Frontend y backend avanzan a la vez | "Usa ecc-picks:contract-first. Escribe primero el OpenAPI de facturas" |
+| `ecc-picks:deployment-patterns` | CI/CD, salud del servicio y vuelta atrás | "Usa ecc-picks:deployment-patterns y agrega rollback al pipeline" |
+| `ecc-picks:kubernetes-patterns` | Manifiestos y fallos en el clúster | "Usa ecc-picks:kubernetes-patterns. El pod se reinicia sin parar" |
+| `ecc-picks:terraform-patterns` | Módulos, estado y plan seguro | "Usa ecc-picks:terraform-patterns y separa staging de producción" |
 | `ecc-picks:security-review` | Código con login, pagos o datos del usuario | "Usa ecc-picks:security-review en el endpoint de subida" |
-| `ecc-picks:web-perimeter-owasp-2025-audit` | Revisar desde fuera un sitio tuyo | "Usa web-perimeter-owasp-2025-audit en nuestro staging" |
-| `ecc-picks:mcp-dependency-review` | Paquetes sin versión fija en tu configuración MCP | "Usa mcp-dependency-review con .mcp.json" |
-| `ecc-picks:e2e-testing` | Pruebas de Playwright | "Usa e2e-testing. La prueba de login falla a veces" |
-| `ecc-picks:click-path-audit` | Un botón no hace lo que promete | "Usa click-path-audit en la bandeja de correo" |
+| `ecc-picks:web-perimeter-owasp-2025-audit` | Revisar desde fuera un sitio tuyo | "Usa ecc-picks:web-perimeter-owasp-2025-audit en nuestro staging" |
+| `ecc-picks:mcp-dependency-review` | Paquetes sin versión fija en tu configuración MCP | "Usa ecc-picks:mcp-dependency-review con .mcp.json" |
+| `ecc-picks:e2e-testing` | Pruebas de Playwright | "Usa ecc-picks:e2e-testing. La prueba de login falla a veces" |
+| `ecc-picks:click-path-audit` | Un botón no hace lo que promete | "Usa ecc-picks:click-path-audit en la bandeja de correo" |
 
 El agente te pide permiso antes de tocar una base compartida, aplicar Terraform o escribir en un clúster que no sea local.
 
@@ -358,8 +358,8 @@ El agente te pide permiso antes de tocar una base compartida, aplicar Terraform 
 
 | Skill | Cuándo | Ejemplo |
 |---|---|---|
-| `modern-web:modern-web-guidance` | Antes de escribir CSS o JavaScript para algo que el navegador ya resuelve | "Usa modern-web-guidance. Haz este menú con popover y anchor positioning" |
-| `modern-web:chrome-extensions` | Crear, depurar o publicar una extensión de Chrome | "Usa chrome-extensions. Una extensión que guarde la pestaña actual" |
+| `modern-web:modern-web-guidance` | Antes de escribir CSS o JavaScript para algo que el navegador ya resuelve | "Usa modern-web:modern-web-guidance. Haz este menú con popover y anchor positioning" |
+| `modern-web:chrome-extensions` | Crear, depurar o publicar una extensión de Chrome | "Usa modern-web:chrome-extensions. Una extensión que guarde la pestaña actual" |
 
 Las 217 guías están en el repositorio. No se instala nada desde npm y no se envía telemetría. Publicar en la Chrome Web Store pide tu permiso.
 
@@ -370,39 +370,39 @@ Trabaja con los archivos que exportas de cada plataforma. No trae código que es
 | Skill | Cuándo | Ejemplo |
 |---|---|---|
 | `paid-ads:ads` | Punto de entrada, reparte el trabajo | "Usa paid-ads:ads. Revisa mis exportaciones de este mes" |
-| `paid-ads:ads-setup` | Alta de cuenta, objetivos y límites de gasto | "Usa ads-setup para mi tienda" |
-| `paid-ads:ads-audit` | Auditar varias plataformas | "Usa ads-audit con estos CSV de Google y Meta" |
-| `paid-ads:ads-google` | Google Ads | "Usa ads-google con esta exportación" |
-| `paid-ads:ads-meta` | Facebook e Instagram | "Usa ads-meta. Las campañas gastan y no venden" |
-| `paid-ads:ads-youtube` | YouTube Ads | "Usa ads-youtube con esta exportación. ¿Qué videos gastan sin resultados?" |
-| `paid-ads:ads-linkedin` | LinkedIn Ads | "Usa ads-linkedin con este CSV. Los leads salen muy caros" |
-| `paid-ads:ads-tiktok` | TikTok Ads | "Usa ads-tiktok con este reporte y revisa el píxel" |
-| `paid-ads:ads-microsoft` | Microsoft y Bing Ads | "Usa ads-microsoft. Importé las campañas de Google, revisa qué quedó mal" |
-| `paid-ads:ads-apple` | Apple Ads | "Usa ads-apple con este reporte de palabras clave de mi app" |
-| `paid-ads:ads-amazon` | Amazon Ads | "Usa ads-amazon con el reporte de términos de búsqueda. Quiero bajar el ACOS" |
-| `paid-ads:ads-reddit` | Reddit Ads | "Usa ads-reddit y revisa a qué comunidades apunto" |
-| `paid-ads:ads-pinterest` | Pinterest Ads | "Usa ads-pinterest con las campañas de mi catálogo" |
-| `paid-ads:ads-snapchat` | Snapchat Ads | "Usa ads-snapchat con mi campaña de instalaciones" |
-| `paid-ads:ads-x` | X Ads | "Usa ads-x con este reporte de publicaciones promocionadas" |
-| `paid-ads:ads-attribution` | Conversiones que no cuadran | "Usa ads-attribution. Meta y GA4 no coinciden" |
-| `paid-ads:ads-server-side-tracking` | API de conversiones y GTM de servidor | "Usa ads-server-side-tracking. Meta cuenta dos veces cada compra" |
-| `paid-ads:ads-math` | CPA, ROAS, MER y punto de equilibrio | "Usa ads-math. ¿Qué CPA aguanto con 40% de margen?" |
-| `paid-ads:ads-budget` | Repartir presupuesto y pujas | "Usa ads-budget con 2000 al mes" |
-| `paid-ads:ads-plan` | Estrategia y plan de medios | "Usa ads-plan para lanzar la app" |
-| `paid-ads:ads-test` | Diseñar y leer una prueba de anuncios | "Usa ads-test con dos ganchos" |
-| `paid-ads:ads-competitor` | Anuncios de la competencia | "Usa ads-competitor con estos dos competidores" |
-| `paid-ads:ads-dna` | Perfil de marca a partir de un sitio | "Usa ads-dna con mi sitio" |
-| `paid-ads:ads-create` | Conceptos, textos y briefs | "Usa ads-create. Cinco conceptos para Meta" |
-| `paid-ads:ads-creative` | Revisar creatividades y desgaste | "Usa ads-creative con este reporte" |
-| `paid-ads:ads-generate` | Imágenes de anuncios. Usa APIs de pago | "Usa ads-generate con este brief" |
-| `paid-ads:ads-photoshoot` | Variantes de foto de producto. Usa APIs de pago | "Usa ads-photoshoot con esta foto" |
-| `paid-ads:ads-landing` | Página a la que llega el anuncio | "Usa ads-landing con esta URL" |
-| `paid-ads:ads-launch` | Borrador de lanzamiento | "Usa ads-launch en borrador" |
-| `paid-ads:ads-optimize` | Borrador de cambios reversibles | "Usa ads-optimize en borrador" |
-| `paid-ads:ads-monitor` | Seguimiento semanal | "Usa ads-monitor con la corrida anterior" |
-| `paid-ads:ads-report` | Reporte para cliente | "Usa ads-report en PDF" |
-| `paid-ads:ads-research` | Actualizar fuentes vencidas | "Usa ads-research y dime qué fuentes ya vencieron" |
-| `paid-ads:ads-validate` | Validar una corrida y sus archivos | "Usa ads-validate con la carpeta de la última auditoría" |
+| `paid-ads:ads-setup` | Alta de cuenta, objetivos y límites de gasto | "Usa paid-ads:ads-setup para mi tienda" |
+| `paid-ads:ads-audit` | Auditar varias plataformas | "Usa paid-ads:ads-audit con estos CSV de Google y Meta" |
+| `paid-ads:ads-google` | Google Ads | "Usa paid-ads:ads-google con esta exportación" |
+| `paid-ads:ads-meta` | Facebook e Instagram | "Usa paid-ads:ads-meta. Las campañas gastan y no venden" |
+| `paid-ads:ads-youtube` | YouTube Ads | "Usa paid-ads:ads-youtube con esta exportación. ¿Qué videos gastan sin resultados?" |
+| `paid-ads:ads-linkedin` | LinkedIn Ads | "Usa paid-ads:ads-linkedin con este CSV. Los leads salen muy caros" |
+| `paid-ads:ads-tiktok` | TikTok Ads | "Usa paid-ads:ads-tiktok con este reporte y revisa el píxel" |
+| `paid-ads:ads-microsoft` | Microsoft y Bing Ads | "Usa paid-ads:ads-microsoft. Importé las campañas de Google, revisa qué quedó mal" |
+| `paid-ads:ads-apple` | Apple Ads | "Usa paid-ads:ads-apple con este reporte de palabras clave de mi app" |
+| `paid-ads:ads-amazon` | Amazon Ads | "Usa paid-ads:ads-amazon con el reporte de términos de búsqueda. Quiero bajar el ACOS" |
+| `paid-ads:ads-reddit` | Reddit Ads | "Usa paid-ads:ads-reddit y revisa a qué comunidades apunto" |
+| `paid-ads:ads-pinterest` | Pinterest Ads | "Usa paid-ads:ads-pinterest con las campañas de mi catálogo" |
+| `paid-ads:ads-snapchat` | Snapchat Ads | "Usa paid-ads:ads-snapchat con mi campaña de instalaciones" |
+| `paid-ads:ads-x` | X Ads | "Usa paid-ads:ads-x con este reporte de publicaciones promocionadas" |
+| `paid-ads:ads-attribution` | Conversiones que no cuadran | "Usa paid-ads:ads-attribution. Meta y GA4 no coinciden" |
+| `paid-ads:ads-server-side-tracking` | API de conversiones y GTM de servidor | "Usa paid-ads:ads-server-side-tracking. Meta cuenta dos veces cada compra" |
+| `paid-ads:ads-math` | CPA, ROAS, MER y punto de equilibrio | "Usa paid-ads:ads-math. ¿Qué CPA aguanto con 40% de margen?" |
+| `paid-ads:ads-budget` | Repartir presupuesto y pujas | "Usa paid-ads:ads-budget con 2000 al mes" |
+| `paid-ads:ads-plan` | Estrategia y plan de medios | "Usa paid-ads:ads-plan para lanzar la app" |
+| `paid-ads:ads-test` | Diseñar y leer una prueba de anuncios | "Usa paid-ads:ads-test con dos ganchos" |
+| `paid-ads:ads-competitor` | Anuncios de la competencia | "Usa paid-ads:ads-competitor con estos dos competidores" |
+| `paid-ads:ads-dna` | Perfil de marca a partir de un sitio | "Usa paid-ads:ads-dna con mi sitio" |
+| `paid-ads:ads-create` | Conceptos, textos y briefs | "Usa paid-ads:ads-create. Cinco conceptos para Meta" |
+| `paid-ads:ads-creative` | Revisar creatividades y desgaste | "Usa paid-ads:ads-creative con este reporte" |
+| `paid-ads:ads-generate` | Imágenes de anuncios. Usa APIs de pago | "Usa paid-ads:ads-generate con este brief" |
+| `paid-ads:ads-photoshoot` | Variantes de foto de producto. Usa APIs de pago | "Usa paid-ads:ads-photoshoot con esta foto" |
+| `paid-ads:ads-landing` | Página a la que llega el anuncio | "Usa paid-ads:ads-landing con esta URL" |
+| `paid-ads:ads-launch` | Borrador de lanzamiento | "Usa paid-ads:ads-launch en borrador" |
+| `paid-ads:ads-optimize` | Borrador de cambios reversibles | "Usa paid-ads:ads-optimize en borrador" |
+| `paid-ads:ads-monitor` | Seguimiento semanal | "Usa paid-ads:ads-monitor con la corrida anterior" |
+| `paid-ads:ads-report` | Reporte para cliente | "Usa paid-ads:ads-report en PDF" |
+| `paid-ads:ads-research` | Actualizar fuentes vencidas | "Usa paid-ads:ads-research y dime qué fuentes ya vencieron" |
+| `paid-ads:ads-validate` | Validar una corrida y sus archivos | "Usa paid-ads:ads-validate con la carpeta de la última auditoría" |
 
 Los cálculos y diagnósticos corren sin instalar nada: `PYTHONPATH=<carpeta del plugin> python3 -m claude_ads_core`.
 
@@ -417,42 +417,51 @@ Para leer páginas, capturar landings, hacer PDF o generar imágenes hace falta 
 
 | Skill | Cuándo | Ejemplo |
 |---|---|---|
-| `marketing-picks:product-marketing` | Definir producto, público y posicionamiento. Hazlo primero | "Usa product-marketing y redacta el contexto a partir de este repo" |
-| `marketing-picks:customer-research` | Sacar conclusiones de reseñas, entrevistas o tickets | "Usa customer-research con estas 40 reseñas" |
-| `marketing-picks:competitor-profiling` | Ficha de un competidor con fuentes | "Usa competitor-profiling con estas dos URL" |
-| `marketing-picks:marketing-ideas` | No sabes qué probar para crecer | "Usa marketing-ideas. Cinco ideas sin presupuesto" |
+| `marketing-picks:product-marketing` | Definir producto, público y posicionamiento. Hazlo primero | "Usa marketing-picks:product-marketing y redacta el contexto a partir de este repo" |
+| `marketing-picks:customer-research` | Sacar conclusiones de reseñas, entrevistas o tickets | "Usa marketing-picks:customer-research con estas 40 reseñas" |
+| `marketing-picks:competitor-profiling` | Ficha de un competidor con fuentes | "Usa marketing-picks:competitor-profiling con estas dos URL" |
+| `marketing-picks:marketing-ideas` | No sabes qué probar para crecer | "Usa marketing-picks:marketing-ideas. Cinco ideas sin presupuesto" |
 | `marketing-picks:copywriting` | Escribir una página de venta completa | "Usa marketing-picks:copywriting y escribe la portada" |
-| `marketing-picks:offers` | La oferta no se vende | "Usa offers y mejora la oferta de mi curso" |
-| `marketing-picks:pricing` | Precio, planes y paquetes | "Usa pricing. ¿Cobro por usuario o por uso?" |
-| `marketing-picks:launch` | Planear un lanzamiento | "Usa launch para la versión 2" |
-| `marketing-picks:cro` | Hay visitas y pocas conversiones | "Usa cro en la página de precios. Solo reporte" |
-| `marketing-picks:signup` | El registro pierde gente | "Usa signup. ¿Qué campos quito?" |
-| `marketing-picks:onboarding` | Los usuarios nuevos no vuelven | "Usa onboarding y rediseña la primera sesión" |
-| `marketing-picks:emails` | Secuencias de correo. Solo redacta | "Usa emails. Bienvenida de cinco correos" |
-| `marketing-picks:social` | Publicaciones orgánicas y calendario | "Usa social. Ideas para dos semanas, en borrador" |
-| `marketing-picks:analytics` | Qué eventos medir y cómo | "Usa analytics y define los eventos del registro" |
-| `marketing-picks:ab-testing` | Diseñar o leer una prueba A/B | "Usa ab-testing. ¿Ya puedo detener esta prueba?" |
-| `marketing-picks:churn-prevention` | Los clientes cancelan o fallan los cobros | "Usa churn-prevention en el flujo de cancelación" |
+| `marketing-picks:offers` | La oferta no se vende | "Usa marketing-picks:offers y mejora la oferta de mi curso" |
+| `marketing-picks:pricing` | Precio, planes y paquetes | "Usa marketing-picks:pricing. ¿Cobro por usuario o por uso?" |
+| `marketing-picks:launch` | Planear un lanzamiento | "Usa marketing-picks:launch para la versión 2" |
+| `marketing-picks:cro` | Hay visitas y pocas conversiones | "Usa marketing-picks:cro en la página de precios. Solo reporte" |
+| `marketing-picks:signup` | El registro pierde gente | "Usa marketing-picks:signup. ¿Qué campos quito?" |
+| `marketing-picks:onboarding` | Los usuarios nuevos no vuelven | "Usa marketing-picks:onboarding y rediseña la primera sesión" |
+| `marketing-picks:emails` | Secuencias de correo. Solo redacta | "Usa marketing-picks:emails. Bienvenida de cinco correos" |
+| `marketing-picks:social` | Publicaciones orgánicas y calendario | "Usa marketing-picks:social. Ideas para dos semanas, en borrador" |
+| `marketing-picks:analytics` | Qué eventos medir y cómo | "Usa marketing-picks:analytics y define los eventos del registro" |
+| `marketing-picks:ab-testing` | Diseñar o leer una prueba A/B | "Usa marketing-picks:ab-testing. ¿Ya puedo detener esta prueba?" |
+| `marketing-picks:churn-prevention` | Los clientes cancelan o fallan los cobros | "Usa marketing-picks:churn-prevention en el flujo de cancelación" |
 
 Algunas nombran socios de pago o productos del autor. El agente debe decirte de quién son.
 
 ## Recetas
 
-**Rediseñar una pantalla**
+Cada receta dice qué plugins usa. Instala los que te falten con los comandos de [Qué instalar](#qué-instalar) y revisa su [preparación](#preparación-una-sola-vez). Los pasos con `/pstack:poteto-mode` necesitan además pstack. Envía cada paso en un mensaje y espera a que termine.
 
-1. "Usa impeccable init" y responde sus preguntas.
-2. "Usa impeccable critique en la pantalla de ajustes. Solo reporte."
+### Rediseñar una pantalla
+
+Necesitas `impeccable`, `antislop` y `emil`.
+
+1. `Usa impeccable init`. **Se detiene** a preguntarte por tu producto. Contesta antes de seguir.
+2. `Usa impeccable critique en la pantalla de ajustes. Solo reporte.` Puede terminar con preguntas sobre qué mejorar primero.
 3. `/pstack:poteto-mode Usa impeccable polish y corrige los tres problemas principales.`
-4. `/pstack:poteto-mode Usa antislop en modo after con el resultado.`
-5. `/emil:review-animations revisa el movimiento del diff.`
+4. `/pstack:poteto-mode Usa antislop en modo after con el resultado.` **Se detiene** con una lista numerada y no corrige nada todavía.
+5. `Corrige los números 1, 3 y 4.` Cambia los números por los que apruebes.
+6. `/emil:review-animations revisa el movimiento del diff.`
 
-**Lanzar una landing**
+### Lanzar una landing
+
+Necesitas `design-md`, `hallmark` y `seo`. Antes del paso 3, corre una vez el setup de `seo`.
 
 1. `/pstack:poteto-mode Usa design-md. Algo cercano a Stripe.`
-2. `/pstack:poteto-mode Usa hallmark y respeta DESIGN.md.`
+2. `/pstack:poteto-mode Usa hallmark y respeta DESIGN.md. Landing para una app de facturas. Adelante, sin preguntas.` Sin la última frase, **se detiene** con cuatro preguntas.
 3. `/pstack:poteto-mode Usa seo:seo-page con la versión de staging.`
 
-**Acelerar una API**
+### Acelerar una API
+
+Necesitas `k6`, el plugin y también [el programa](https://grafana.com/docs/k6/latest/set-up/install-k6/).
 
 1. `/pstack:poteto-mode Usa k6. Línea base de /api/items en local, 50 peticiones por segundo.`
 2. `/pstack:poteto-mode Baja el p95 a la mitad y mide con el mismo script de k6.`

@@ -80,7 +80,7 @@ node scripts/sync.mjs --latest emil
 node scripts/validate.mjs
 ```
 
-El primer comando trae la última versión de un plugin. El segundo revisa manifiestos, enlaces, el enrutador y que la guía cubra todas las skills y el comando para instalar cada plugin. Lee el diff antes de guardar el cambio: son instrucciones de terceros que tu agente va a obedecer.
+El primer comando trae la última versión de un plugin. El segundo revisa manifiestos, enlaces, el enrutador y que la guía cubra cada skill, cada comando de instalación, la preparación y los plugins de cada receta. Lee el diff antes de guardar el cambio: son instrucciones de terceros que tu agente va a obedecer.
 
 ## Licencias
 
