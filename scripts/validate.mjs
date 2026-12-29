@@ -65,6 +65,25 @@ if (existsSync(guide)) {
   for (const id of skills.keys()) if (!guideText.includes(`\`${id}\``)) errors.push(`docs/GUIA.md does not cover ${id}`);
   for (const plugin of plugins)
     if (!guideText.includes(`claude plugin install ${plugin}@skillator-view`)) errors.push(`docs/GUIA.md has no install command for ${plugin}`);
+
+  const section = (title) => guideText.split(/^## /m).find((part) => part.startsWith(`${title}\n`)) ?? "";
+  const rows = (title) => section(title).split("\n").filter((line) => line.startsWith("| ")).slice(1).map((line) => line.split("|").map((cell) => cell.trim()));
+  const named = (text) => [...text.matchAll(/`([a-z0-9-]+)`/g)].map(([, name]) => name).filter((name) => plugins.includes(name));
+
+  const noSetup = new Set(rows("Preparación, una sola vez").filter((row) => row[2].startsWith("Nada")).flatMap((row) => named(row[1])));
+  for (const [, want, plugin, before] of rows("Quiero...")) {
+    const [name] = named(plugin);
+    if (!before || (before === "Nada") !== noSetup.has(name)) errors.push(`docs/GUIA.md: "${want}" does not match the setup of ${name}`);
+  }
+
+  const recipes = section("Recetas").split(/^### /m).slice(1);
+  if (!recipes.length) errors.push("docs/GUIA.md: no recipes found under Recetas");
+  for (const recipe of recipes) {
+    const title = recipe.split("\n")[0];
+    const needs = named(recipe.match(/^Necesitas .*$/m)?.[0] ?? "");
+    const used = plugins.filter((plugin) => new RegExp(`(?:Usa |/)${plugin}\\b`).test(recipe));
+    for (const plugin of used) if (!needs.includes(plugin)) errors.push(`docs/GUIA.md: recipe "${title}" does not say it needs ${plugin}`);
+  }
 }
 
 const withoutCode = (path) => readFileSync(join(ROOT, path), "utf8").replace(/```[\s\S]*?```/g, "");
@@ -78,6 +97,11 @@ for (const file of ["README.md", "docs/GUIA.md", "docs/REPORTE.md"]) {
     else if (anchor && !anchors(path).includes(anchor)) errors.push(`${file}: no heading for #${anchor} in ${path}`);
   }
 }
+
+const bareNames = new Set([...skills.keys()].map((id) => id.split(":")[1]).concat(plugins).filter((name) => !skills.has(`${name}:${name}`)));
+for (const file of ["README.md", "docs/GUIA.md"])
+  for (const [, name] of readFileSync(join(ROOT, file), "utf8").matchAll(/\bUsa (?:[a-z0-9-]+ y )?([a-z0-9-]+)(?![a-z0-9:-])/g))
+    if (bareNames.has(name)) errors.push(`${file}: "Usa ${name}" has no plugin prefix`);
 
 for (const e of errors) console.error(`ERROR: ${e}`);
 console.log(`${plugins.length} plugins, ${skills.size} skills, ${errors.length} errors`);
