@@ -1,6 +1,55 @@
 # Guía de uso con poteto-mode
 
+¿Aún no instalaste nada? Empieza por el [README](../README.md#empezar-en-claude-code).
+
+- [Quiero...](#quiero): de lo que necesitas a lo que escribes.
+- [Cómo escribir el pedido](#cómo-escribir-el-pedido)
+- [Qué instalar](#qué-instalar), con el comando de cada plugin.
+- [Preparación, una sola vez](#preparación-una-sola-vez)
+- [Skill por skill](#skill-por-skill): las 128, por plugin.
+- [Recetas](#recetas) de varios pasos.
+- [Si algo no funciona](#si-algo-no-funciona)
+
 Los ejemplos usan la sintaxis de Claude Code. En Cursor escribe `/poteto-mode` en lugar de `/pstack:poteto-mode`, y usa el nombre de la skill sin el prefijo del plugin: `animate`, no `emil:animate`.
+
+## Quiero...
+
+Busca tu caso, instala el plugin si te falta y copia el pedido. Si no está aquí, escribe "Usa skillator" y describe lo que quieres.
+
+| Quiero | Plugin | Escribe |
+|---|---|---|
+| Mejorar una pantalla que ya existe | `impeccable` | "Usa impeccable para pulir la página de precios" |
+| Crear una landing desde cero | `hallmark` | "Usa hallmark. Landing para una app de facturas. Adelante, sin preguntas" |
+| Darle a mi proyecto el estilo de un sitio conocido | `design-md` | "Usa design-md. Quiero algo cercano a Linear" |
+| Que no parezca hecho por IA | `antislop` | "Usa antislop en modo after con la portada" |
+| Agregar una animación | `emil` | "Usa emil:animate. Anima la entrada del menú" |
+| Escribir botones y mensajes de error | `taste-copywriting` | "Usa taste-copywriting y reescribe los mensajes de error" |
+| Escribir una página de venta | `marketing-picks` | "Usa marketing-picks:copywriting y escribe la portada" |
+| Convertir más visitas | `marketing-picks` | "Usa cro en la página de precios. Solo reporte" |
+| Aparecer mejor en Google | `seo` | "Usa seo:seo-page con example.com/precios" |
+| Revisar mis anuncios | `paid-ads` | "Usa ads-audit con estos CSV de Google y Meta" |
+| Saber qué se dice hoy de un tema | `last30days` | "Usa last30days sobre Bun en producción" |
+| Acelerar una consulta a la base de datos | `ecc-picks` | "Usa postgres-patterns. Esta consulta tarda 4 segundos" |
+| Revisar la seguridad de mi código | `ecc-picks` | "Usa ecc-picks:security-review en el endpoint de subida" |
+| Saber cuánta carga aguanta mi API | `k6` | "Usa k6. ¿Aguanta /api/items 200 peticiones por segundo en staging?" |
+| Hacer una extensión de Chrome | `modern-web` | "Usa chrome-extensions. Una extensión que guarde la pestaña actual" |
+| Entender una app sin tener su código | `rea` | "Usa rea y dime qué endpoints llama nuestra app en ./dist" |
+
+## Cómo escribir el pedido
+
+Un buen pedido dice qué skill usar, sobre qué trabajar y dónde parar:
+
+```
+/pstack:poteto-mode Usa impeccable. Pule la página de precios. Solo reporte, no edites.
+```
+
+- **El comando con `/` va al principio del mensaje.** Así se ejecuta directamente. A mitad de una frase solo cuenta como permiso para que el agente lo use, y puede que no lo haga.
+- **Un comando por mensaje.** Si necesitas dos, envía el segundo cuando termine el primero.
+- **Algunos comandos solo los inicias tú.** Es el caso de `/pstack:poteto-mode` y de [cinco de `emil`](#emil-movimiento-y-detalle). Si le pides al agente que los abra por ti, puede quedar bloqueado.
+- **Las demás skills se piden con palabras.** "Usa emil:animate" basta. También puedes escribir `/emil:animate` al principio.
+- **Di "solo reporte"** si no quieres cambios todavía.
+
+`poteto-mode` es opcional. Conviene para cambios de código que quieras verificados. Para una duda rápida, escribe el pedido sin él.
 
 ## Cómo se combinan
 
@@ -29,21 +78,67 @@ Si no nombras ninguna, el agente puede encontrarla por su descripción. Nombrarl
 
 ## Qué instalar
 
-Cada plugin activo añade sus descripciones a todas tus sesiones. Instala por tipo de trabajo.
+Cada plugin activo añade sus descripciones a todas tus sesiones. Los 16 juntos suman unos 11 600 tokens por sesión, así que instala solo los de tu trabajo. Corre los comandos en la terminal, después de [agregar el marketplace](../README.md#empezar-en-claude-code).
 
-| Trabajo | Plugins |
-|---|---|
-| Siempre | `skillator` |
-| Interfaz de una app | `emil`, `impeccable`, `antislop` |
-| Landing o sitio nuevo | `hallmark`, `design-md`, `taste-copywriting` |
-| SEO | `seo` |
-| Rendimiento de un servidor | `k6` |
-| Backend, infraestructura y seguridad | `ecc-picks` |
-| HTML, CSS y APIs del navegador, o una extensión de Chrome | `modern-web` |
-| Anuncios pagados | `paid-ads` |
-| Marketing de un producto | `marketing-picks` |
-| Investigación | `last30days`, `rea` |
-| Consultas rápidas de diseño | `ui-ux-pro-max` |
+**Siempre**
+
+```bash
+claude plugin install skillator@skillator-view
+```
+
+**Interfaz de una app**
+
+```bash
+claude plugin install emil@skillator-view
+claude plugin install impeccable@skillator-view
+claude plugin install antislop@skillator-view
+```
+
+**Landing o sitio nuevo**
+
+```bash
+claude plugin install hallmark@skillator-view
+claude plugin install design-md@skillator-view
+claude plugin install taste-copywriting@skillator-view
+```
+
+**Backend, infraestructura y seguridad**, con pruebas de carga
+
+```bash
+claude plugin install ecc-picks@skillator-view
+claude plugin install k6@skillator-view
+```
+
+**Marketing, SEO y anuncios**
+
+```bash
+claude plugin install marketing-picks@skillator-view
+claude plugin install seo@skillator-view
+claude plugin install paid-ads@skillator-view
+```
+
+**HTML, CSS y APIs del navegador, o una extensión de Chrome**
+
+```bash
+claude plugin install modern-web@skillator-view
+```
+
+**Investigación**
+
+```bash
+claude plugin install last30days@skillator-view
+claude plugin install rea@skillator-view
+```
+
+**Consultas rápidas de diseño**
+
+```bash
+claude plugin install ui-ux-pro-max@skillator-view
+```
+
+Para tenerlo solo en un proyecto, entra en su carpeta y agrega `--scope project`. Se guarda en `.claude/settings.json`, que puedes compartir con tu equipo. Cada persona corre el mismo comando una vez en su copia.
+
+Los que más ocupan son `seo` (unos 2950 tokens por sesión), `emil` (2690), `paid-ads` (1650), `marketing-picks` (1550) y `ecc-picks` (1060). Los demás no pasan de 360. Son estimaciones de `claude plugin details <plugin>` en la versión 2.1.358. Si dejas de usar uno, apágalo con `claude plugin disable`.
 
 ## Preparación, una sola vez
 
@@ -69,7 +164,7 @@ mkdir -p ~/.config/antislop && echo '{"mode":"during"}' > ~/.config/antislop/set
 
 ## Skill por skill
 
-En los ejemplos se omite `/pstack:poteto-mode` al inicio. Escríbelo siempre, salvo en los que ya empiezan con `/`.
+En los ejemplos se omite `/pstack:poteto-mode`. Agrégalo al inicio cuando quieras su forma de trabajo, salvo en los que ya empiezan con `/`.
 
 ### skillator
 
@@ -279,18 +374,18 @@ Trabaja con los archivos que exportas de cada plataforma. No trae código que es
 | `paid-ads:ads-audit` | Auditar varias plataformas | "Usa ads-audit con estos CSV de Google y Meta" |
 | `paid-ads:ads-google` | Google Ads | "Usa ads-google con esta exportación" |
 | `paid-ads:ads-meta` | Facebook e Instagram | "Usa ads-meta. Las campañas gastan y no venden" |
-| `paid-ads:ads-youtube` | YouTube Ads | "Usa ads-youtube" |
-| `paid-ads:ads-linkedin` | LinkedIn Ads | "Usa ads-linkedin" |
-| `paid-ads:ads-tiktok` | TikTok Ads | "Usa ads-tiktok" |
-| `paid-ads:ads-microsoft` | Microsoft y Bing Ads | "Usa ads-microsoft" |
-| `paid-ads:ads-apple` | Apple Ads | "Usa ads-apple" |
-| `paid-ads:ads-amazon` | Amazon Ads | "Usa ads-amazon" |
-| `paid-ads:ads-reddit` | Reddit Ads | "Usa ads-reddit" |
-| `paid-ads:ads-pinterest` | Pinterest Ads | "Usa ads-pinterest" |
-| `paid-ads:ads-snapchat` | Snapchat Ads | "Usa ads-snapchat" |
-| `paid-ads:ads-x` | X Ads | "Usa ads-x" |
+| `paid-ads:ads-youtube` | YouTube Ads | "Usa ads-youtube con esta exportación. ¿Qué videos gastan sin resultados?" |
+| `paid-ads:ads-linkedin` | LinkedIn Ads | "Usa ads-linkedin con este CSV. Los leads salen muy caros" |
+| `paid-ads:ads-tiktok` | TikTok Ads | "Usa ads-tiktok con este reporte y revisa el píxel" |
+| `paid-ads:ads-microsoft` | Microsoft y Bing Ads | "Usa ads-microsoft. Importé las campañas de Google, revisa qué quedó mal" |
+| `paid-ads:ads-apple` | Apple Ads | "Usa ads-apple con este reporte de palabras clave de mi app" |
+| `paid-ads:ads-amazon` | Amazon Ads | "Usa ads-amazon con el reporte de términos de búsqueda. Quiero bajar el ACOS" |
+| `paid-ads:ads-reddit` | Reddit Ads | "Usa ads-reddit y revisa a qué comunidades apunto" |
+| `paid-ads:ads-pinterest` | Pinterest Ads | "Usa ads-pinterest con las campañas de mi catálogo" |
+| `paid-ads:ads-snapchat` | Snapchat Ads | "Usa ads-snapchat con mi campaña de instalaciones" |
+| `paid-ads:ads-x` | X Ads | "Usa ads-x con este reporte de publicaciones promocionadas" |
 | `paid-ads:ads-attribution` | Conversiones que no cuadran | "Usa ads-attribution. Meta y GA4 no coinciden" |
-| `paid-ads:ads-server-side-tracking` | API de conversiones y GTM de servidor | "Usa ads-server-side-tracking" |
+| `paid-ads:ads-server-side-tracking` | API de conversiones y GTM de servidor | "Usa ads-server-side-tracking. Meta cuenta dos veces cada compra" |
 | `paid-ads:ads-math` | CPA, ROAS, MER y punto de equilibrio | "Usa ads-math. ¿Qué CPA aguanto con 40% de margen?" |
 | `paid-ads:ads-budget` | Repartir presupuesto y pujas | "Usa ads-budget con 2000 al mes" |
 | `paid-ads:ads-plan` | Estrategia y plan de medios | "Usa ads-plan para lanzar la app" |
@@ -306,8 +401,8 @@ Trabaja con los archivos que exportas de cada plataforma. No trae código que es
 | `paid-ads:ads-optimize` | Borrador de cambios reversibles | "Usa ads-optimize en borrador" |
 | `paid-ads:ads-monitor` | Seguimiento semanal | "Usa ads-monitor con la corrida anterior" |
 | `paid-ads:ads-report` | Reporte para cliente | "Usa ads-report en PDF" |
-| `paid-ads:ads-research` | Actualizar fuentes vencidas | "Usa ads-research" |
-| `paid-ads:ads-validate` | Validar una corrida y sus archivos | "Usa ads-validate" |
+| `paid-ads:ads-research` | Actualizar fuentes vencidas | "Usa ads-research y dime qué fuentes ya vencieron" |
+| `paid-ads:ads-validate` | Validar una corrida y sus archivos | "Usa ads-validate con la carpeta de la última auditoría" |
 
 Los cálculos y diagnósticos corren sin instalar nada: `PYTHONPATH=<carpeta del plugin> python3 -m claude_ads_core`.
 
@@ -366,8 +461,12 @@ Algunas nombran socios de pago o productos del autor. El agente debe decirte de 
 
 | Síntoma | Qué hacer |
 |---|---|
+| Instalaste un plugin y no aparece al escribir `/` | Escribe `/reload-plugins` o abre una sesión nueva. Revisa con `claude plugin list` que diga `enabled` |
+| `/pstack:poteto-mode` no existe | Falta pstack. Instálalo con el [paso 1 del README](../README.md#empezar-en-claude-code) |
+| Funciona en tu computadora y no en claude.ai/code | Los plugins locales no llegan a la nube. Agrégalos [en tu cuenta](../README.md#en-la-nube-claudeaicode) |
+| Escribiste el comando y no se ejecutó | Ponlo al principio del mensaje, sin texto antes |
 | El agente no usa la skill | Nómbrala con su prefijo, como `emil:animate` |
-| "cannot be used with the Skill tool" | Es una de las cinco de `emil` que solo inicias tú. Escribe su comando, como `/emil:prototype` |
+| "cannot be used with the Skill tool" | Solo tú puedes iniciarla. Escribe su comando al principio de un mensaje, como `/emil:prototype` o `/pstack:poteto-mode` |
 | `seo` dice que falta el entorno | Pide: "Corre el setup de seo:seo" |
 | En Cursor un comando muestra `${CLAUDE_PLUGIN_ROOT}` | Agrega "Usa skillator" al pedido. Le explica al agente cómo resolver esa ruta |
-| Dos skills de diseño se contradicen | Desactiva la que no uses con `/plugin` |
+| Dos skills de diseño se contradicen | Apaga la que no uses, por ejemplo con `claude plugin disable hallmark@skillator-view` |

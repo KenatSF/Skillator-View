@@ -63,6 +63,20 @@ const guide = join(ROOT, "docs/GUIA.md");
 if (existsSync(guide)) {
   const guideText = readFileSync(guide, "utf8");
   for (const id of skills.keys()) if (!guideText.includes(`\`${id}\``)) errors.push(`docs/GUIA.md does not cover ${id}`);
+  for (const plugin of plugins)
+    if (!guideText.includes(`claude plugin install ${plugin}@skillator-view`)) errors.push(`docs/GUIA.md has no install command for ${plugin}`);
+}
+
+const withoutCode = (path) => readFileSync(join(ROOT, path), "utf8").replace(/```[\s\S]*?```/g, "");
+const anchors = (path) =>
+  [...withoutCode(path).matchAll(/^#+ (.+)$/gm)].map(([, title]) =>
+    title.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-"));
+for (const file of ["README.md", "docs/GUIA.md", "docs/REPORTE.md"]) {
+  for (const [, target, anchor] of withoutCode(file).matchAll(/\]\((?![a-z]+:)([^)\s#]*)(?:#([^)]*))?\)/gi)) {
+    const path = target ? join(dirname(file), target) : file;
+    if (!existsSync(join(ROOT, path))) errors.push(`${file}: broken link ${target}`);
+    else if (anchor && !anchors(path).includes(anchor)) errors.push(`${file}: no heading for #${anchor} in ${path}`);
+  }
 }
 
 for (const e of errors) console.error(`ERROR: ${e}`);
