@@ -131,6 +131,17 @@ Qué se probó de estos tres, en Linux con Claude Code:
 
 Sin probar: Cursor, la captura de una landing real, las APIs de imagen de pago y cada skill una por una.
 
+## Una skill propia
+
+### market-research
+
+Agregada el 30 de diciembre de 2026. La idea viene de `market-research-skill`, de [kstost/agent-skills-muse-video-2](https://github.com/kstost/agent-skills-muse-video-2). Ese repositorio no publica licencia, así que ni su texto ni una versión modificada pueden redistribuirse aquí. Esta skill se escribió desde cero a partir de una descripción de lo que hace la otra, sin abrir sus archivos.
+
+- Guarda cada dato con enlace y fecha, y un script propio rechaza hallazgos sin fuente, fechas fuera del periodo y citas alteradas.
+- Se cruza en parte con `marketing-picks:customer-research`, `marketing-picks:competitor-profiling` y `last30days`. Lo que agrega es un solo reporte del mercado que se puede revisar y actualizar.
+- Probado en Linux: se instala y carga. El verificador pasa sus pruebas en Node 18.3, 18.10 y 22. Un agente que la siguió sin acceso a los sitios no inventó hallazgos.
+- Sin probar: una investigación completa con páginas reales y la actualización de un reporte. Desde la nube, Google Trends respondió 429, Meta y TikTok 403, y Reddit no se pudo permitir en la red.
+
 ## Qué se probó
 
 Todo se probó en Linux con Claude Code y tu fork de pstack instalado.

@@ -6,7 +6,7 @@
 - [Cómo escribir el pedido](#cómo-escribir-el-pedido)
 - [Qué instalar](#qué-instalar), con el comando de cada plugin.
 - [Preparación, una sola vez](#preparación-una-sola-vez)
-- [Skill por skill](#skill-por-skill): las 128, por plugin.
+- [Skill por skill](#skill-por-skill): las 129, por plugin.
 - [Recetas](#recetas) de varios pasos.
 - [Si algo no funciona](#si-algo-no-funciona)
 
@@ -26,6 +26,7 @@ Busca tu caso, [instala el plugin](#qué-instalar) si te falta, haz lo que diga 
 | Escribir botones y mensajes de error | `taste-copywriting` | Nada | "Usa taste-copywriting y reescribe los mensajes de error" |
 | Escribir una página de venta | `marketing-picks` | Nada | "Usa marketing-picks:copywriting y escribe la portada" |
 | Convertir más visitas | `marketing-picks` | Nada | "Usa marketing-picks:cro en la página de precios. Solo reporte" |
+| Investigar mi mercado y a mi competencia | `market-research` | Nada | "Usa market-research para mi cafetería en Puebla" |
 | Aparecer mejor en Google | `seo` | Python 3.11 a 3.14. Pide: "Corre el setup de seo:seo" | "Usa seo:seo-page con example.com/precios" |
 | Revisar mis anuncios | `paid-ads` | Nada | "Usa paid-ads:ads-audit con estos CSV de Google y Meta" |
 | Saber qué se dice hoy de un tema | `last30days` | Python 3.12 o posterior. Envía `/last30days:last30days` solo, para elegir las fuentes | "Usa last30days sobre Bun en producción" |
@@ -78,7 +79,7 @@ Si no nombras ninguna, el agente puede encontrarla por su descripción. Nombrarl
 
 ## Qué instalar
 
-Cada plugin activo añade sus descripciones a todas tus sesiones. Los 16 juntos suman unos 11 600 tokens por sesión, así que instala solo los de tu trabajo. Corre los comandos en la terminal, después de [agregar el marketplace](../README.md#empezar-en-claude-code).
+Cada plugin activo añade sus descripciones a todas tus sesiones. Los 17 juntos suman unos 11 700 tokens por sesión, así que instala solo los de tu trabajo. Corre los comandos en la terminal, después de [agregar el marketplace](../README.md#empezar-en-claude-code).
 
 **Siempre**
 
@@ -113,6 +114,7 @@ claude plugin install k6@skillator-view
 
 ```bash
 claude plugin install marketing-picks@skillator-view
+claude plugin install market-research@skillator-view
 claude plugin install seo@skillator-view
 claude plugin install paid-ads@skillator-view
 ```
@@ -145,6 +147,7 @@ Los que más ocupan son `seo` (unos 2950 tokens por sesión), `emil` (2690), `pa
 | Plugin | Qué necesita |
 |---|---|
 | `emil`, `taste-copywriting`, `design-md`, `ecc-picks`, `modern-web`, `skillator` | Nada |
+| `market-research` | Nada. Node 18.3 o posterior para el verificador del reporte. Sin Node, el agente revisa a mano |
 | `marketing-picks` | Nada. Node 18 o posterior solo para el contador de `cro` |
 | `paid-ads` | Nada para las guías y los cálculos (Python 3.11 o posterior). Para leer páginas, generar imágenes o hacer PDF, ver [paid-ads](#paid-ads-anuncios-pagados) |
 | `ui-ux-pro-max` | Python 3 |
@@ -412,6 +415,19 @@ Para leer páginas, capturar landings, hacer PDF o generar imágenes hace falta 
 - La captura de landings necesita además Chromium: `~/.claude/skills/ads/.venv/bin/playwright install chromium`. Si instalas Chromium con otro Playwright, puede quedar una versión que el plugin no encuentra.
 - `ads-generate` y `ads-photoshoot` piden tu clave del proveedor. El setup solo cubre Stability y Atlas. Gemini, OpenAI y Replicate piden paquetes que no vienen.
 - Muchas de sus fuentes vencen antes de marzo de 2027, así que conviene actualizar el plugin cada tres meses.
+
+### market-research: investigar un mercado
+
+| Skill | Cuándo | Ejemplo |
+|---|---|---|
+| `market-research:market-research` | Saber qué busca la gente, qué publica y anuncia tu competencia y de qué se quejan los clientes | "Usa market-research para mi cafetería en Puebla. Últimos 60 días" |
+
+Deja dos archivos en tu proyecto. `market-report.md` tiene las conclusiones y `market-evidence.jsonl` tiene cada dato con su enlace y su fecha. Un script revisa que cada hallazgo tenga fuente, que las fechas entren en el periodo y que las citas sean textuales. No abre los enlaces ni juzga las conclusiones.
+
+- Para actualizarlo, pide: "Usa market-research y actualiza market-report.md". Conserva los datos anteriores y agrega qué cambió.
+- Córrela en tu computadora. En la nube (claude.ai/code), Google Trends y las bibliotecas de anuncios de Meta y TikTok rechazaron al agente aunque la red del entorno las permitía. Sin acceso, la skill se detiene y te dice qué falta. También puedes pegarle páginas, capturas o exportaciones.
+- Solo usa fuentes gratuitas. Los sitios que bloquean al agente quedan anotados en la sección `Gaps`.
+- Para un solo competidor usa `marketing-picks:competitor-profiling`. Si ya tienes reseñas o entrevistas, `marketing-picks:customer-research`.
 
 ### marketing-picks: marketing de un producto
 

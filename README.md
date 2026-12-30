@@ -1,6 +1,6 @@
 # Skillator-View
 
-Skills para agentes extraídas de repositorios públicos, listas para usarse junto a pstack y su `poteto-mode`. Son 128 skills en 16 plugins, para Claude Code y para Cursor.
+Skills para agentes extraídas de repositorios públicos, listas para usarse junto a pstack y su `poteto-mode`. Son 129 skills en 17 plugins, para Claude Code y para Cursor.
 
 - [Guía de uso](docs/GUIA.md): qué skill sirve para cada cosa y qué escribir.
 - [Reporte](docs/REPORTE.md): qué tan útil es cada repositorio revisado y qué se tomó de él.
@@ -18,6 +18,12 @@ claude plugin install impeccable@skillator-view
 ```
 
 `pstack` trae `poteto-mode`, que organiza el trabajo. `skillator` elige la skill adecuada. `impeccable` es un ejemplo para mejorar interfaces: cámbialo por [los plugins de tu tipo de trabajo](docs/GUIA.md#qué-instalar). Si ya tienes pstack, aunque sea de un fork, omite las dos primeras líneas.
+
+Para investigar tu mercado y a tu competencia, instala también `market-research`:
+
+```bash
+claude plugin install market-research@skillator-view
+```
 
 **2. Carga los plugins.** Abre una sesión nueva. Si ya tenías una abierta, escribe `/reload-plugins`.
 
@@ -80,8 +86,10 @@ node scripts/sync.mjs --latest emil
 node scripts/validate.mjs
 ```
 
-El primer comando trae la última versión de un plugin. El segundo revisa manifiestos, enlaces, el enrutador y que la guía cubra cada skill, cada comando de instalación, la preparación y los plugins de cada receta. Lee el diff antes de guardar el cambio: son instrucciones de terceros que tu agente va a obedecer.
+El primer comando trae la última versión de un plugin. El segundo revisa manifiestos, enlaces, el enrutador y que la guía cubra cada skill, cada comando de instalación, la preparación y los plugins de cada receta. Si cambias el verificador de `market-research`, corre también `node --test scripts/check-report.test.mjs`.
+
+Lee el diff antes de guardar el cambio: son instrucciones de terceros que tu agente va a obedecer.
 
 ## Licencias
 
-Cada plugin conserva la licencia de su autor en `LICENSE` y su origen en `UPSTREAM.json`. Todos son MIT, salvo `impeccable`, que es Apache-2.0, los prompts de `seo-flow`, que son CC BY 4.0, y `modern-web`, que es Apache-2.0 con guías CC BY 4.0 (ver su `NOTICE.md`). `skillator`, `k6` y los `SKILL.md` de `design-md` y `modern-web-guidance` se escribieron para este repositorio.
+Cada plugin conserva la licencia de su autor en `LICENSE` y su origen en `UPSTREAM.json`. Todos son MIT, salvo `impeccable`, que es Apache-2.0, los prompts de `seo-flow`, que son CC BY 4.0, y `modern-web`, que es Apache-2.0 con guías CC BY 4.0 (ver su `NOTICE.md`). `skillator`, `k6`, `market-research` y los `SKILL.md` de `design-md` y `modern-web-guidance` se escribieron para este repositorio.

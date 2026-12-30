@@ -1,0 +1,10 @@
+{
+  "name": "market-research",
+  "description": "Market report from free public sources: demand, standout posts, competitor ads and complaints, with a checked link behind every finding.",
+  "author": {
+    "name": "KenatSF"
+  },
+  "repository": "https://github.com/KenatSF/Skillator-View",
+  "license": "MIT",
+  "skills": "./skills/"
+}

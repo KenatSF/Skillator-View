@@ -593,6 +593,11 @@
       "name": "k6",
       "license": "MIT",
       "description": "Load test an HTTP service with Grafana k6 and report numbers that hold up."
+    },
+    {
+      "name": "market-research",
+      "license": "MIT",
+      "description": "Market report from free public sources: demand, standout posts, competitor ads and complaints, with a checked link behind every finding."
     }
   ]
 }
