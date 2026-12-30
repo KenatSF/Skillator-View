@@ -425,7 +425,7 @@ Para leer páginas, capturar landings, hacer PDF o generar imágenes hace falta 
 Deja dos archivos en tu proyecto. `market-report.md` tiene las conclusiones y `market-evidence.jsonl` tiene cada dato con su enlace y su fecha. Un script revisa que cada hallazgo tenga fuente, que las fechas entren en el periodo y que las citas sean textuales. No abre los enlaces ni juzga las conclusiones.
 
 - Para actualizarlo, pide: "Usa market-research y actualiza market-report.md". Conserva los datos anteriores y agrega qué cambió.
-- En la nube (claude.ai/code) hace falta que la red de tu entorno permita los sitios que va a leer, como `trends.google.com`, `www.facebook.com`, `adstransparency.google.com`, `ads.tiktok.com` y `www.reddit.com`. Sin acceso, la skill se detiene y te dice qué falta.
+- Córrela en tu computadora. En la nube (claude.ai/code), Google Trends y las bibliotecas de anuncios de Meta y TikTok rechazaron al agente aunque la red del entorno las permitía. Sin acceso, la skill se detiene y te dice qué falta. También puedes pegarle páginas, capturas o exportaciones.
 - Solo usa fuentes gratuitas. Los sitios que bloquean al agente quedan anotados en la sección `Gaps`.
 - Para un solo competidor usa `marketing-picks:competitor-profiling`. Si ya tienes reseñas o entrevistas, `marketing-picks:customer-research`.
 
