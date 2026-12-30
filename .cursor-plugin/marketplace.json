@@ -18,6 +18,11 @@
       "description": "Load test an HTTP service with Grafana k6 and report numbers that hold up."
     },
     {
+      "name": "market-research",
+      "source": "plugins/market-research",
+      "description": "Market report from free public sources: demand, standout posts, competitor ads and complaints, with a checked link behind every finding."
+    },
+    {
       "name": "emil",
       "source": "plugins/emil",
       "description": "Motion, gestures and interface polish by Emil Kowalski. 23 skills to build, review, fix or remove web, React Native and Swift UI motion."

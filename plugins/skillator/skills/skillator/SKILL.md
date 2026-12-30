@@ -1,6 +1,6 @@
 ---
 name: skillator
-description: Pick and run the right skill from the Skillator-View collection. Use at the start of a /poteto-mode run, or on its own, when the task touches interface design, motion, landing pages, UI copy, accessibility, SEO, what people said recently about a topic, reverse engineering a shipped app, HTTP load testing, databases, API design, Kubernetes, Terraform, deployment, application security, Playwright tests, browser APIs, Chrome extensions, paid advertising, or product marketing.
+description: Pick and run the right skill from the Skillator-View collection. Use at the start of a /poteto-mode run, or on its own, when the task touches interface design, motion, landing pages, UI copy, accessibility, SEO, what people said recently about a topic, reverse engineering a shipped app, HTTP load testing, databases, API design, Kubernetes, Terraform, deployment, application security, Playwright tests, browser APIs, Chrome extensions, paid advertising, market research, or product marketing.
 ---
 
 # Skillator
@@ -35,6 +35,7 @@ Match the task to one row. Load the lead, and load the second skill only when it
 | Choose or build with a browser feature and its fallback | `modern-web:modern-web-guidance` | |
 | Build, debug or publish a Chrome extension | `modern-web:chrome-extensions` | `modern-web:modern-web-guidance` for its web UI |
 | Define product, audience and positioning | `marketing-picks:product-marketing` | `marketing-picks:customer-research` when there are reviews, interviews or tickets |
+| Research a whole market: demand, posts, competitor ads and complaints | `market-research:market-research` | `marketing-picks:product-marketing` to turn it into positioning |
 | Profile a competitor | `marketing-picks:competitor-profiling` | |
 | A page or form gets visits but few conversions | `marketing-picks:cro` | `marketing-picks:signup` for registration |
 | New users do not activate | `marketing-picks:onboarding` | |
