@@ -139,7 +139,7 @@ Agregada el 30 de diciembre de 2026. La idea viene de `market-research-skill`, d
 
 - Guarda cada dato con enlace y fecha, y un script propio rechaza hallazgos sin fuente, fechas fuera del periodo y citas alteradas.
 - Se cruza en parte con `marketing-picks:customer-research`, `marketing-picks:competitor-profiling` y `last30days`. Lo que agrega es un solo reporte del mercado que se puede revisar y actualizar.
-- Probado en Linux: se instala, carga y el script detecta los errores sembrados. Un agente que la siguió sin acceso a los sitios no inventó hallazgos.
+- Probado en Linux: se instala y carga. El verificador pasa sus pruebas en Node 18.3, 18.10 y 22. Un agente que la siguió sin acceso a los sitios no inventó hallazgos.
 - Sin probar: una investigación completa con páginas reales y la actualización de un reporte. Desde la nube, Google Trends respondió 429, Meta y TikTok 403, y Reddit no se pudo permitir en la red.
 
 ## Qué se probó

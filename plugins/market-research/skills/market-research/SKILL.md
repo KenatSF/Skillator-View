@@ -89,7 +89,7 @@ Your inferences: what buyers want and nobody offers, and which finding supports 
 - ads: what you could not see and why.
 ```
 
-Every bullet under Findings cites evidence. Every line that starts with `>` is an exact quote from the row it cites. Put a translation on the next line without `>`. Every item in the Summary cites evidence too. If you found fewer than three useful things, write fewer. A lane with no evidence gets a bullet under Gaps that starts with its English id: `demand`, `content`, `ads` or `complaints`.
+Every bullet, table row and paragraph under Findings and Summary cites evidence. Every line that starts with `>` is an exact quote from the row it cites. Quote enough words to keep the meaning. Put a translation on the next line without `>`. If you found fewer than three useful things, write fewer. A lane with no evidence gets a bullet under Gaps that starts with its English id: `demand`, `content`, `ads` or `complaints`. Leave its heading under Findings empty.
 
 ## Check it
 
@@ -105,4 +105,4 @@ Reply with the summary, the gaps and the path to the report.
 
 ## Update an earlier report
 
-Keep `market-evidence.jsonl` and add rows with new ids. Never edit or delete old rows. Search again in every lane, then rewrite the report for the new window. Add a `## Changes` section after the summary with what is new, what still holds with fresh evidence, and what you no longer see. Old rows may stay in the file, but Findings cannot rest on them.
+Keep `market-evidence.jsonl` and add rows with new ids. Never edit or delete old rows. Search again in every lane, then rewrite the report for the new window. Add a `## Changes` section after the summary with what is new, what still holds with fresh evidence, and what you no longer see. Old rows may stay in the file, but only Changes can cite them.
