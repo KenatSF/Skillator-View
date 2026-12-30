@@ -19,6 +19,12 @@ claude plugin install impeccable@skillator-view
 
 `pstack` trae `poteto-mode`, que organiza el trabajo. `skillator` elige la skill adecuada. `impeccable` es un ejemplo para mejorar interfaces: cámbialo por [los plugins de tu tipo de trabajo](docs/GUIA.md#qué-instalar). Si ya tienes pstack, aunque sea de un fork, omite las dos primeras líneas.
 
+Para investigar tu mercado y a tu competencia, instala también `market-research`:
+
+```bash
+claude plugin install market-research@skillator-view
+```
+
 **2. Carga los plugins.** Abre una sesión nueva. Si ya tenías una abierta, escribe `/reload-plugins`.
 
 **3. Comprueba que están.** Escribe `/skillator` y debe aparecer `/skillator:skillator` en el menú. También puedes correr `claude plugin list` en la terminal.
