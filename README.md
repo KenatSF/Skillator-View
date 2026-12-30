@@ -1,6 +1,6 @@
 # Skillator-View
 
-Skills para agentes extraídas de repositorios públicos, listas para usarse junto a pstack y su `poteto-mode`. Son 128 skills en 16 plugins, para Claude Code y para Cursor.
+Skills para agentes extraídas de repositorios públicos, listas para usarse junto a pstack y su `poteto-mode`. Son 135 skills en 17 plugins para Claude Code. En Cursor son 128 en 16, porque `muse-video` solo se instala en Claude Code.
 
 - [Guía de uso](docs/GUIA.md): qué skill sirve para cada cosa y qué escribir.
 - [Reporte](docs/REPORTE.md): qué tan útil es cada repositorio revisado y qué se tomó de él.
@@ -80,8 +80,10 @@ node scripts/sync.mjs --latest emil
 node scripts/validate.mjs
 ```
 
-El primer comando trae la última versión de un plugin. El segundo revisa manifiestos, enlaces, el enrutador y que la guía cubra cada skill, cada comando de instalación, la preparación y los plugins de cada receta. Lee el diff antes de guardar el cambio: son instrucciones de terceros que tu agente va a obedecer.
+El primer comando trae la última versión de un plugin. El segundo revisa manifiestos, enlaces, el enrutador y que la guía cubra cada skill, cada comando de instalación, la preparación y los plugins de cada receta. `muse-video` está en la lista `linked` de `sources.json`. De él solo se guarda el commit, porque su autor no publicó una licencia y copiarlo aquí sería redistribuirlo. `--latest muse-video` mueve ese commit. Lee sus cambios en GitHub antes de aceptarlo, porque el diff de aquí no los muestra.
+
+Lee el diff antes de guardar el cambio: son instrucciones de terceros que tu agente va a obedecer.
 
 ## Licencias
 
-Cada plugin conserva la licencia de su autor en `LICENSE` y su origen en `UPSTREAM.json`. Todos son MIT, salvo `impeccable`, que es Apache-2.0, los prompts de `seo-flow`, que son CC BY 4.0, y `modern-web`, que es Apache-2.0 con guías CC BY 4.0 (ver su `NOTICE.md`). `skillator`, `k6` y los `SKILL.md` de `design-md` y `modern-web-guidance` se escribieron para este repositorio.
+Cada plugin copiado conserva la licencia de su autor en `LICENSE` y su origen en `UPSTREAM.json`. `muse-video` no tiene licencia, no se copia y se instala desde [el repositorio de su autor](https://github.com/kstost/agent-skills-muse-video-2). Los demás son MIT, salvo `impeccable`, que es Apache-2.0, los prompts de `seo-flow`, que son CC BY 4.0, y `modern-web`, que es Apache-2.0 con guías CC BY 4.0 (ver su `NOTICE.md`). `skillator`, `k6` y los `SKILL.md` de `design-md` y `modern-web-guidance` se escribieron para este repositorio.

@@ -1,5 +1,5 @@
 {
-  "$comment": "One entry per plugin copied from upstream. scripts/sync.mjs reads this file and owns every path listed in copy[].to.",
+  "$comment": "One entry per plugin copied from upstream. scripts/sync.mjs reads this file and owns every path listed in copy[].to. Entries under linked have no license, so nothing is copied: the marketplace points to the author's repository.",
   "plugins": [
     {
       "name": "emil",
@@ -593,6 +593,24 @@
       "name": "k6",
       "license": "MIT",
       "description": "Load test an HTTP service with Grafana k6 and report numbers that hold up."
+    }
+  ],
+  "linked": [
+    {
+      "name": "muse-video",
+      "repo": "kstost/agent-skills-muse-video-2",
+      "commit": "601fbb90c2c14780df24b1b968ddfd1a346f18ab",
+      "author": "kstost",
+      "description": "Short videos with Muse Video 2 on Higgsfield: market research, brief, plan, scenes, voice, ffmpeg edit and quality check. Installs from the author's repository.",
+      "skills": [
+        "market-research-skill",
+        "content-brief-skill",
+        "video-plan-skill",
+        "scenes-skill",
+        "voice-and-avatar-skill",
+        "auto-edit-skill",
+        "quality-gate-skill"
+      ]
     }
   ]
 }

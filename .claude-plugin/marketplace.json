@@ -84,6 +84,28 @@
       "name": "marketing-picks",
       "source": "./plugins/marketing-picks",
       "description": "Marketing for a product: positioning, customer research, sales copy, conversion, pricing, launch, email, social, analytics and A/B tests. 16 skills picked from marketingskills."
+    },
+    {
+      "name": "muse-video",
+      "source": {
+        "source": "github",
+        "repo": "kstost/agent-skills-muse-video-2",
+        "sha": "601fbb90c2c14780df24b1b968ddfd1a346f18ab"
+      },
+      "description": "Short videos with Muse Video 2 on Higgsfield: market research, brief, plan, scenes, voice, ffmpeg edit and quality check. Installs from the author's repository.",
+      "author": {
+        "name": "kstost"
+      },
+      "homepage": "https://github.com/kstost/agent-skills-muse-video-2",
+      "skills": [
+        "./market-research-skill",
+        "./content-brief-skill",
+        "./video-plan-skill",
+        "./scenes-skill",
+        "./voice-and-avatar-skill",
+        "./auto-edit-skill",
+        "./quality-gate-skill"
+      ]
     }
   ]
 }

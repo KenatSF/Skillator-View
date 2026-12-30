@@ -1,6 +1,6 @@
 # Reporte de utilidad
 
-Revisión del 22 de diciembre de 2026 de los 13 repositorios de la carpeta Skills, más tres agregados el 24 de diciembre.
+Revisión del 22 de diciembre de 2026 de los 13 repositorios de la carpeta Skills, más tres agregados el 24 de diciembre y uno el 30.
 
 ## Resumen
 
@@ -22,6 +22,7 @@ Revisión del 22 de diciembre de 2026 de los 13 repositorios de la carpeta Skill
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | **Adaptado** | Plugin `modern-web`, 2 skills y 217 guías |
 | [AgriciDaniel/claude-ads](https://github.com/AgriciDaniel/claude-ads) | **Usar si haces anuncios** | Plugin `paid-ads`, 34 skills |
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | **Parcial** | Plugin `marketing-picks`, 16 de 53 skills |
+| [kstost/agent-skills-muse-video-2](https://github.com/kstost/agent-skills-muse-video-2) | **Enlazado, si haces videos con IA** | Plugin `muse-video`, 7 skills que se instalan desde su repositorio |
 
 Si solo vas a usar tres, usa `emil`, `impeccable` y `antislop`.
 
@@ -131,13 +132,37 @@ Qué se probó de estos tres, en Linux con Claude Code:
 
 Sin probar: Cursor, la captura de una landing real, las APIs de imagen de pago y cada skill una por una.
 
+## Un repositorio enlazado
+
+### kstost/agent-skills-muse-video-2
+
+Revisión del 30 de diciembre de 2026, con lectura completa de sus 7 skills, 13 archivos de referencia y un script.
+
+**Flujo.** Investigación, brief, plan, escenas, voz, edición y revisión final. El plan queda en `plan.json` y las skills siguientes no lo cambian sin preguntar. Las escenas y la voz salen de Higgsfield.
+
+- **No tiene licencia**, así que no se puede redistribuir. El marketplace apunta a su repositorio en el commit 601fbb9 y Claude Code lo descarga de ahí. Si el autor borra el repositorio, deja de instalarse.
+- No trae hooks, servidores ni instaladores. Su único script, `captions.py`, no usa la red.
+- Antes de cada gasto pide cotizar y esperar tu aprobación. Ese freno es solo texto.
+- Pide permiso del dueño para clonar una voz o animar un rostro real, y prohíbe inventar testimonios, cifras o tiempos de subtítulos.
+- `market-research-skill` y `content-brief-skill` tocan temas de `marketing-picks`, `last30days` y `paid-ads`. Se enlazaron porque producen los archivos que leen los pasos siguientes.
+- El repositorio repite tres referencias en dos skills y trae cada skill también en ZIP. No afecta el uso.
+
+Qué se probó, en Linux:
+
+- Las 7 skills se instalan desde el marketplace y cargan. Suman unos 360 tokens por sesión.
+- Las recetas de ffmpeg para armar bloques, unir, poner presentador, acercar, mezclar música, ajustar volumen, quemar subtítulos y pasar a 16:9 corrieron con clips sintéticos. El resultado midió 1080x1920, 30 fps y -13.6 LUFS, dentro del rango que pide `quality-gate-skill`.
+- `captions.py` agrupa las palabras y se detiene si el guion no coincide con el audio.
+- El plan de ejemplo cumple sus propias reglas de tiempo y palabras.
+
+Sin probar: generar escenas, voz o presentador en Higgsfield, porque cuesta créditos, la transcripción con Whisper, y Windows.
+
 ## Qué se probó
 
 Todo se probó en Linux con Claude Code y tu fork de pstack instalado.
 
 | Prueba | Resultado |
 |---|---|
-| Instalar los 16 plugins junto a pstack | Las 128 skills cargan sin errores ni nombres repetidos |
+| Instalar los 16 plugins copiados junto a pstack | Las 128 skills cargan sin errores ni nombres repetidos |
 | Validador de `cursor_plugins` con los manifiestos de Cursor y de Claude | Pasa |
 | `poteto-mode` con `skillator` | Eligió `emil:interrupt-ui` y corrigió el error, con comprobación en el navegador |
 | `poteto-mode` sin nombrar ninguna skill | Encontró `emil:interrupt-ui` por su cuenta |

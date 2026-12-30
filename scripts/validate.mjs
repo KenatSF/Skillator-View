@@ -42,14 +42,22 @@ for (const plugin of plugins) {
   }
 }
 
-for (const file of [".claude-plugin/marketplace.json", ".cursor-plugin/marketplace.json"]) {
+const { linked } = json("sources.json");
+for (const { name, skills: ids } of linked) for (const id of ids) skills.set(`${name}:${id}`, false);
+const available = [...plugins, ...linked.map((p) => p.name)].sort();
+for (const [file, expected] of [[".claude-plugin/marketplace.json", available], [".cursor-plugin/marketplace.json", plugins]]) {
   const listed = json(file).plugins.map((p) => p.name).sort();
-  if (listed.join() !== plugins.join()) errors.push(`${file} does not list the same plugins as plugins/`);
+  if (listed.join() !== expected.join()) errors.push(`${file} does not list the plugins in plugins/ and sources.json`);
+}
+for (const { name, repo, commit, skills: ids } of linked) {
+  const entry = json(".claude-plugin/marketplace.json").plugins.find((p) => p.name === name);
+  if (entry?.source.repo !== repo || entry.source.sha !== commit || entry.skills.join() !== ids.map((id) => `./${id}`).join())
+    errors.push(`.claude-plugin/marketplace.json: ${name} does not match sources.json, run scripts/sync.mjs ${name}`);
 }
 
 const router = "plugins/skillator/skills/skillator/SKILL.md";
 const text = readFileSync(join(ROOT, router), "utf8");
-const pluginNames = plugins.join("|");
+const pluginNames = available.join("|");
 for (const [, id] of text.matchAll(new RegExp("`((?:" + pluginNames + "):[a-z0-9-]+)`", "g")))
   if (!skills.has(id)) errors.push(`${router}: ${id} does not exist`);
 const reserved = text.split("\n").find((line) => line.includes("reserved for the user")) ?? "";
@@ -63,12 +71,12 @@ const guide = join(ROOT, "docs/GUIA.md");
 if (existsSync(guide)) {
   const guideText = readFileSync(guide, "utf8");
   for (const id of skills.keys()) if (!guideText.includes(`\`${id}\``)) errors.push(`docs/GUIA.md does not cover ${id}`);
-  for (const plugin of plugins)
+  for (const plugin of available)
     if (!guideText.includes(`claude plugin install ${plugin}@skillator-view`)) errors.push(`docs/GUIA.md has no install command for ${plugin}`);
 
   const section = (title) => guideText.split(/^## /m).find((part) => part.startsWith(`${title}\n`)) ?? "";
   const rows = (title) => section(title).split("\n").filter((line) => line.startsWith("| ")).slice(1).map((line) => line.split("|").map((cell) => cell.trim()));
-  const named = (text) => [...text.matchAll(/`([a-z0-9-]+)`/g)].map(([, name]) => name).filter((name) => plugins.includes(name));
+  const named = (text) => [...text.matchAll(/`([a-z0-9-]+)`/g)].map(([, name]) => name).filter((name) => available.includes(name));
 
   const noSetup = new Set(rows("Preparación, una sola vez").filter((row) => row[2].startsWith("Nada")).flatMap((row) => named(row[1])));
   for (const [, want, plugin, before] of rows("Quiero...")) {
@@ -81,7 +89,7 @@ if (existsSync(guide)) {
   for (const recipe of recipes) {
     const title = recipe.split("\n")[0];
     const needs = named(recipe.match(/^Necesitas .*$/m)?.[0] ?? "");
-    const used = plugins.filter((plugin) => new RegExp(`(?:Usa |/)${plugin}\\b`).test(recipe));
+    const used = available.filter((plugin) => new RegExp(`(?:Usa |/)${plugin}\\b`).test(recipe));
     for (const plugin of used) if (!needs.includes(plugin)) errors.push(`docs/GUIA.md: recipe "${title}" does not say it needs ${plugin}`);
   }
 }
@@ -98,11 +106,11 @@ for (const file of ["README.md", "docs/GUIA.md", "docs/REPORTE.md"]) {
   }
 }
 
-const bareNames = new Set([...skills.keys()].map((id) => id.split(":")[1]).concat(plugins).filter((name) => !skills.has(`${name}:${name}`)));
+const bareNames = new Set([...skills.keys()].map((id) => id.split(":")[1]).concat(available).filter((name) => !skills.has(`${name}:${name}`)));
 for (const file of ["README.md", "docs/GUIA.md"])
   for (const [, name] of readFileSync(join(ROOT, file), "utf8").matchAll(/\bUsa (?:[a-z0-9-]+ y )?([a-z0-9-]+)(?![a-z0-9:-])/g))
     if (bareNames.has(name)) errors.push(`${file}: "Usa ${name}" has no plugin prefix`);
 
 for (const e of errors) console.error(`ERROR: ${e}`);
-console.log(`${plugins.length} plugins, ${skills.size} skills, ${errors.length} errors`);
+console.log(`${available.length} plugins, ${skills.size} skills, ${errors.length} errors`);
 process.exit(errors.length ? 1 : 0);

@@ -6,7 +6,7 @@
 - [Cómo escribir el pedido](#cómo-escribir-el-pedido)
 - [Qué instalar](#qué-instalar), con el comando de cada plugin.
 - [Preparación, una sola vez](#preparación-una-sola-vez)
-- [Skill por skill](#skill-por-skill): las 128, por plugin.
+- [Skill por skill](#skill-por-skill): las 135, por plugin.
 - [Recetas](#recetas) de varios pasos.
 - [Si algo no funciona](#si-algo-no-funciona)
 
@@ -26,6 +26,8 @@ Busca tu caso, [instala el plugin](#qué-instalar) si te falta, haz lo que diga 
 | Escribir botones y mensajes de error | `taste-copywriting` | Nada | "Usa taste-copywriting y reescribe los mensajes de error" |
 | Escribir una página de venta | `marketing-picks` | Nada | "Usa marketing-picks:copywriting y escribe la portada" |
 | Convertir más visitas | `marketing-picks` | Nada | "Usa marketing-picks:cro en la página de precios. Solo reporte" |
+| Hacer un video corto con IA | `muse-video` | Conectar Higgsfield, que cobra por generar | "Usa muse-video:video-plan-skill. Video de 30 segundos sobre café en casa" |
+| Editar un video que ya grabé | `muse-video` | ffmpeg y la fuente Montserrat | "Usa muse-video:auto-edit-skill. Quita los silencios de toma.mp4 y ponle subtítulos" |
 | Aparecer mejor en Google | `seo` | Python 3.11 a 3.14. Pide: "Corre el setup de seo:seo" | "Usa seo:seo-page con example.com/precios" |
 | Revisar mis anuncios | `paid-ads` | Nada | "Usa paid-ads:ads-audit con estos CSV de Google y Meta" |
 | Saber qué se dice hoy de un tema | `last30days` | Python 3.12 o posterior. Envía `/last30days:last30days` solo, para elegir las fuentes | "Usa last30days sobre Bun en producción" |
@@ -78,7 +80,7 @@ Si no nombras ninguna, el agente puede encontrarla por su descripción. Nombrarl
 
 ## Qué instalar
 
-Cada plugin activo añade sus descripciones a todas tus sesiones. Los 16 juntos suman unos 11 600 tokens por sesión, así que instala solo los de tu trabajo. Corre los comandos en la terminal, después de [agregar el marketplace](../README.md#empezar-en-claude-code).
+Cada plugin activo añade sus descripciones a todas tus sesiones. Los 17 juntos suman unos 12 000 tokens por sesión, así que instala solo los de tu trabajo. Corre los comandos en la terminal, después de [agregar el marketplace](../README.md#empezar-en-claude-code).
 
 **Siempre**
 
@@ -117,6 +119,12 @@ claude plugin install seo@skillator-view
 claude plugin install paid-ads@skillator-view
 ```
 
+**Videos cortos con IA**, solo en Claude Code
+
+```bash
+claude plugin install muse-video@skillator-view
+```
+
 **HTML, CSS y APIs del navegador, o una extensión de Chrome**
 
 ```bash
@@ -147,6 +155,7 @@ Los que más ocupan son `seo` (unos 2950 tokens por sesión), `emil` (2690), `pa
 | `emil`, `taste-copywriting`, `design-md`, `ecc-picks`, `modern-web`, `skillator` | Nada |
 | `marketing-picks` | Nada. Node 18 o posterior solo para el contador de `cro` |
 | `paid-ads` | Nada para las guías y los cálculos (Python 3.11 o posterior). Para leer páginas, generar imágenes o hacer PDF, ver [paid-ads](#paid-ads-anuncios-pagados) |
+| `muse-video` | Higgsfield conectado para generar escenas y voz. Cobra créditos. Para editar y revisar, ffmpeg, Python 3 y la fuente Montserrat |
 | `ui-ux-pro-max` | Python 3 |
 | `antislop` | Python 3 para medir contraste. `antislop-pixel` necesita además su `requirements.txt`, Chromium de Playwright y ffmpeg |
 | `hallmark` | Node. Para revisar la página ya dibujada, `puppeteer-core` y Chrome |
@@ -436,6 +445,26 @@ Para leer páginas, capturar landings, hacer PDF o generar imágenes hace falta 
 
 Algunas nombran socios de pago o productos del autor. El agente debe decirte de quién son.
 
+### muse-video: videos cortos con IA
+
+Son siete pasos, y cada uno deja archivos que lee el siguiente. Puedes entrar en cualquiera. Los tres primeros no generan video ni cobran, salvo que apruebes un análisis de pago.
+
+| Skill | Cuándo | Ejemplo |
+|---|---|---|
+| `muse-video:market-research-skill` | Saber qué publican y anuncian tus competidores | "Usa muse-video:market-research-skill para mi cafetería. Solo fuentes gratuitas" |
+| `muse-video:content-brief-skill` | Pasar de la investigación a guiones y prompts | "Usa muse-video:content-brief-skill con market-report.md. Solo redacta" |
+| `muse-video:video-plan-skill` | Definir escenas, tiempos y voz antes de generar | "Usa muse-video:video-plan-skill. 30 segundos, sin rostro, sobre café en casa" |
+| `muse-video:scenes-skill` | Generar las escenas del plan aprobado. Cobra créditos | "Usa muse-video:scenes-skill y cotiza el plan. No generes nada" |
+| `muse-video:voice-and-avatar-skill` | Agregar voz, música o presentador. Cobra créditos | "Usa muse-video:voice-and-avatar-skill. Una toma de prueba del bloque 1" |
+| `muse-video:auto-edit-skill` | Unir los clips o editar tu propia grabación | "Usa muse-video:auto-edit-skill. Quita los silencios de toma.mp4 y ponle subtítulos" |
+| `muse-video:quality-gate-skill` | Revisar el video terminado | "Usa muse-video:quality-gate-skill con edit/final_9x16.mp4" |
+
+- Se instala desde [el repositorio de su autor](https://github.com/kstost/agent-skills-muse-video-2), porque no publicó una licencia que permita copiarlo aquí.
+- El freno del gasto es solo texto: la skill le pide al agente cotizar, generar un clip de prueba y esperar tu aprobación. Fija un tope en créditos cuando hagas el pedido.
+- Sin la fuente Montserrat, ffmpeg pone los subtítulos con otra y no avisa.
+- Los comandos de edición usan sintaxis de bash. En Windows córrelos en Git Bash o WSL.
+- Para investigar clientes sin hacer video, usa `marketing-picks:customer-research`. Para textos de anuncios sin video, `paid-ads:ads-create`.
+
 ## Recetas
 
 Cada receta dice qué plugins usa. Instala los que te falten con los comandos de [Qué instalar](#qué-instalar) y revisa su [preparación](#preparación-una-sola-vez). Los pasos con `/pstack:poteto-mode` necesitan además pstack. Envía cada paso en un mensaje y espera a que termine.
@@ -458,6 +487,17 @@ Necesitas `design-md`, `hallmark` y `seo`. Antes del paso 3, corre una vez el se
 1. `/pstack:poteto-mode Usa design-md. Algo cercano a Stripe.`
 2. `/pstack:poteto-mode Usa hallmark y respeta DESIGN.md. Landing para una app de facturas. Adelante, sin preguntas.` Sin la última frase, **se detiene** con cuatro preguntas.
 3. `/pstack:poteto-mode Usa seo:seo-page con la versión de staging.`
+
+### Hacer un video corto
+
+Necesitas `muse-video` y Higgsfield conectado.
+
+1. `Usa muse-video:video-plan-skill. Video de 30 segundos sobre café en casa, sin rostro.` **Se detiene** con una sola lista de preguntas y luego espera que apruebes el plan.
+2. `Usa muse-video:scenes-skill. Cotiza todo y genera solo el bloque 1. Tope: 50 créditos.` **Se detiene** para que veas el clip antes de generar los demás.
+3. `Apruebo el bloque 1. Genera el resto dentro del tope.`
+4. `Usa muse-video:voice-and-avatar-skill. Cotiza las voces y genera una toma de prueba.` **Se detiene** para que la escuches.
+5. `Usa muse-video:auto-edit-skill con el plan aprobado.`
+6. `Usa muse-video:quality-gate-skill con el resultado.`
 
 ### Acelerar una API
 

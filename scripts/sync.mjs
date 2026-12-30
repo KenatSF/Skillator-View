@@ -19,7 +19,7 @@ const args = process.argv.slice(2);
 const latest = args.includes("--latest");
 const names = args.filter((a) => !a.startsWith("--"));
 const sources = JSON.parse(readFileSync(SOURCES, "utf8"));
-const unknown = names.filter((n) => !sources.plugins.some((p) => p.name === n));
+const unknown = names.filter((n) => ![...sources.plugins, ...sources.linked].some((p) => p.name === n));
 if (unknown.length) throw new Error(`not in sources.json: ${unknown.join(", ")}`);
 
 const writeJSON = (path, value) => {
@@ -143,11 +143,26 @@ for (const plugin of sources.plugins) {
   manifests(plugin, out);
   console.log(`${plugin.name} @ ${plugin.commit.slice(0, 7)}`);
 }
+for (const plugin of sources.linked) {
+  if (names.length && !names.includes(plugin.name)) continue;
+  const repo = checkout(plugin);
+  for (const skill of plugin.skills)
+    if (!existsSync(join(repo, skill, "SKILL.md"))) throw new Error(`upstream no longer has ${skill}`);
+  console.log(`${plugin.name} @ ${plugin.commit.slice(0, 7)} (linked)`);
+}
 for (const plugin of sources.own) manifests(plugin, join(ROOT, "plugins", plugin.name));
 
 const listed = [...sources.own, ...sources.plugins];
 const entries = (prefix) => listed.map(({ name, description }) => ({ name, source: `${prefix}plugins/${name}`, description }));
-writeJSON(join(ROOT, ".claude-plugin/marketplace.json"), { name: MARKETPLACE, owner: OWNER, description: SUMMARY, plugins: entries("./") });
+const links = sources.linked.map(({ name, repo, commit, author, description, skills }) => ({
+  name,
+  source: { source: "github", repo, sha: commit },
+  description,
+  author: { name: author },
+  homepage: `https://github.com/${repo}`,
+  skills: skills.map((skill) => `./${skill}`),
+}));
+writeJSON(join(ROOT, ".claude-plugin/marketplace.json"), { name: MARKETPLACE, owner: OWNER, description: SUMMARY, plugins: [...entries("./"), ...links] });
 writeJSON(join(ROOT, ".cursor-plugin/marketplace.json"), {
   name: MARKETPLACE,
   owner: OWNER,
